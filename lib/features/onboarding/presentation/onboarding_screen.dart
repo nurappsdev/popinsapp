@@ -94,7 +94,7 @@ class _Collage extends StatelessWidget {
                       borderRadius: BorderRadius.circular(28),
                     ),
                     padding: const EdgeInsets.all(16),
-                    child: const Column(
+                    child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
@@ -108,7 +108,11 @@ class _Collage extends StatelessWidget {
                         ),
                         Spacer(),
                         Center(
-                          child: Text('🦖', style: TextStyle(fontSize: 92)),
+                          child: Image.asset(
+                            'assets/images/yoyo_dinosaur.png',
+                            height: 150,
+                            fit: BoxFit.contain,
+                          ),
                         ),
                         Center(
                           child: Text(
@@ -169,9 +173,13 @@ class _Collage extends StatelessWidget {
                       borderRadius: BorderRadius.circular(28),
                     ),
                     padding: const EdgeInsets.all(12),
-                    child: const Column(
+                    child: Column(
                       children: [
-                        Text('🤖', style: TextStyle(fontSize: 76)),
+                        Image.asset(
+                          'assets/images/robot.png',
+                          height: 110,
+                          fit: BoxFit.contain,
+                        ),
                         Spacer(),
                         Text(
                           'Take Challenge',
@@ -199,8 +207,12 @@ class _Collage extends StatelessWidget {
                         ),
                       ],
                     ),
-                    child: const Center(
-                      child: Text('🐭', style: TextStyle(fontSize: 84)),
+                    child: Center(
+                      child: Image.asset(
+                        'assets/images/kangaroo.png',
+                        height: 130,
+                        fit: BoxFit.contain,
+                      ),
                     ),
                   ),
                 ),

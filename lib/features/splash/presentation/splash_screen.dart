@@ -91,61 +91,13 @@ class _PopinLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      clipBehavior: Clip.none,
-      alignment: Alignment.center,
-      children: [
-        // sparkles around logo
-        const Positioned(
-          top: -18,
-          left: 6,
-          child: Text('✨', style: TextStyle(fontSize: 18)),
-        ),
-        const Positioned(
-          top: 6,
-          right: -6,
-          child: Text('⭐', style: TextStyle(fontSize: 16)),
-        ),
-        const Positioned(
-          bottom: -8,
-          left: -10,
-          child: Text('🍂', style: TextStyle(fontSize: 16)),
-        ),
-        const Positioned(
-          bottom: 2,
-          right: 10,
-          child: Text('✨', style: TextStyle(fontSize: 14)),
-        ),
-        // flower above the i
-        const Positioned(
-          top: -34,
-          right: 52,
-          child: Text('🌸', style: TextStyle(fontSize: 40)),
-        ),
-        ShaderMask(
-          shaderCallback: (bounds) => const LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xFF4CC94F), Color(0xFF157A1E)],
-          ).createShader(bounds),
-          child: const Text(
-            'POPIN',
-            style: TextStyle(
-              fontSize: 72,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 2,
-              color: Colors.white,
-              shadows: [
-                Shadow(
-                  color: Color(0xFF0D5C14),
-                  offset: Offset(0, 4),
-                  blurRadius: 0,
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 32),
+      child: Image.asset(
+        'assets/images/popin_logo.png',
+        width: 320,
+        fit: BoxFit.contain,
+      ),
     );
   }
 }
