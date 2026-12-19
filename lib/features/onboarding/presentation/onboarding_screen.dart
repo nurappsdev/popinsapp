@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/services/tts_service.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../tap_the_sound/presentation/tap_the_sound_screen.dart';
+import '../../setup_profile/presentation/setup_profile_screen.dart';
 
 class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({required this.ttsService, super.key});
@@ -48,7 +48,7 @@ class OnboardingScreen extends StatelessWidget {
                 colors: const [Color(0xFF4CC94F), Color(0xFF1E9E2A)],
                 onTap: () => Navigator.of(context).pushReplacement(
                   MaterialPageRoute<void>(
-                    builder: (_) => TapTheSoundScreen(ttsService: ttsService),
+                    builder: (_) => SetupProfileScreen(ttsService: ttsService),
                   ),
                 ),
               ),
