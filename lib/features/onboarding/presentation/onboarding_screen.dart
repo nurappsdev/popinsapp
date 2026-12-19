@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/services/tts_service.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../auth/presentation/create_account_screen.dart';
 import '../../setup_profile/presentation/setup_profile_screen.dart';
 
 class OnboardingScreen extends StatelessWidget {
@@ -56,8 +57,10 @@ class OnboardingScreen extends StatelessWidget {
               _GradientButton(
                 label: 'Create Account',
                 colors: const [Color(0xFFFFB25E), Color(0xFFFF8A2A)],
-                onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Create Account coming soon!')),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => CreateAccountScreen(ttsService: ttsService),
+                  ),
                 ),
               ),
               const SizedBox(height: 32),
