@@ -22,13 +22,11 @@ class _SkyPainter extends CustomPainter {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            Color(0xFFA8E6E0), // light cyan top
-            Color(0xFFB5EAD7), // mint
-            Color(0xFFA9E5A0), // light green middle
-            Color(0xFF7ED957), // bright green lower
-            Color(0xFF58C94C), // bright green bottom
+            Color(0xFF7FE1FC),
+            Color(0xFFB6F0FF),
+            Color(0xFF99EA78),
           ],
-          stops: [0, 0.32, 0.58, 0.82, 1],
+          stops: [0, 0.45, 1],
         ).createShader(rect),
     );
 
@@ -55,8 +53,9 @@ class _SkyPainter extends CustomPainter {
     _sparkle(canvas, Offset(size.width * 0.20, size.height * 0.12), 8);
 
     // green wave footer: light wave behind, darker wave in front
-    _wave(canvas, size, size.height * 0.885, 26, const Color(0xFF4FC94A));
-    _wave(canvas, size, size.height * 0.925, 30, const Color(0xFF35B73E));
+    _wave(canvas, size, size.height * 0.855, 24, const Color(0xFF84E357));
+    _wave(canvas, size, size.height * 0.895, 28, const Color(0xFF6CDB42));
+    _wave(canvas, size, size.height * 0.935, 30, const Color(0xFF50CB28));
   }
 
   void _wave(Canvas canvas, Size size, double top, double amp, Color color) {

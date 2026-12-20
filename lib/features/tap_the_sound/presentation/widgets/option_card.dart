@@ -14,6 +14,7 @@ class OptionCard extends StatelessWidget {
     required this.state,
     required this.onTap,
     required this.highlightColor,
+    this.showBigName = false,
     super.key,
   });
 
@@ -21,6 +22,7 @@ class OptionCard extends StatelessWidget {
   final OptionState state;
   final VoidCallback onTap;
   final Color highlightColor;
+  final bool showBigName;
 
   @override
   Widget build(BuildContext context) {
@@ -60,6 +62,7 @@ class OptionCard extends StatelessWidget {
               ],
             ),
             child: Stack(
+              clipBehavior: Clip.none,
               children: [
                 Padding(
                   padding: const EdgeInsets.fromLTRB(12, 14, 12, 14),
@@ -67,10 +70,16 @@ class OptionCard extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Center(
-                          child: Text(
-                            option.emoji,
-                            style: const TextStyle(fontSize: 78),
-                          ),
+                          child: option.imageAsset != null
+                              ? Image.asset(
+                                  option.imageAsset!,
+                                  height: 104,
+                                  fit: BoxFit.contain,
+                                )
+                              : Text(
+                                  option.emoji,
+                                  style: const TextStyle(fontSize: 78),
+                                ),
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -106,6 +115,50 @@ class OptionCard extends StatelessWidget {
                     ],
                   ),
                 ),
+                if (showBigName)
+                  Positioned(
+                    top: -34,
+                    left: 0,
+                    right: 0,
+                    child: Center(
+                      child: TweenAnimationBuilder<double>(
+                        tween: Tween(begin: 0.4, end: 1),
+                        duration: const Duration(milliseconds: 350),
+                        curve: Curves.elasticOut,
+                        builder: (context, scale, child) =>
+                            Transform.scale(scale: scale, child: child),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 20,
+                            vertical: 8,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFF2933B),
+                            borderRadius: BorderRadius.circular(24),
+                            border: Border.all(
+                              color: const Color(0xFFFEF9C3),
+                              width: 3,
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.2),
+                                blurRadius: 10,
+                                offset: const Offset(0, 5),
+                              ),
+                            ],
+                          ),
+                          child: Text(
+                            name,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 28,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                 if (state == OptionState.correct)
                   const Positioned(
                     top: 8,

@@ -22,8 +22,8 @@ const List<LetterItem> tapTheSoundLetters = [
   LetterItem(
     letter: 'C',
     color: Color(0xFFFB8C00),
-    left: LetterOption(name: 'Carrot', emoji: '🥕'),
-    right: LetterOption(name: 'Orange', emoji: '🍊'),
+    left: LetterOption(name: 'Carrot', emoji: '🥕', imageAsset: 'assets/images/carrot.png'),
+    right: LetterOption(name: 'Orange', emoji: '🍊', imageAsset: 'assets/images/orange.png'),
     correctName: 'Carrot',
   ),
   LetterItem(
@@ -37,7 +37,7 @@ const List<LetterItem> tapTheSoundLetters = [
     letter: 'E',
     color: Color(0xFF43A047),
     left: LetterOption(name: 'Blueberry', emoji: '🫐'),
-    right: LetterOption(name: 'Orange', emoji: '🍊'),
+    right: LetterOption(name: 'Orange', emoji: '🍊', imageAsset: 'assets/images/orange.png'),
     correctName: 'Blueberry',
   ),
   LetterItem(
@@ -58,14 +58,14 @@ const List<LetterItem> tapTheSoundLetters = [
     letter: 'H',
     color: Color(0xFF8E24AA),
     left: LetterOption(name: 'Nut', emoji: '🌰'),
-    right: LetterOption(name: 'Carrot', emoji: '🥕'),
+    right: LetterOption(name: 'Carrot', emoji: '🥕', imageAsset: 'assets/images/carrot.png'),
     correctName: 'Nut',
   ),
   LetterItem(
     letter: 'I',
     color: Color(0xFF29B6F6),
     left: LetterOption(name: 'Ice cream', emoji: '🍦'),
-    right: LetterOption(name: 'Orange', emoji: '🍊'),
+    right: LetterOption(name: 'Orange', emoji: '🍊', imageAsset: 'assets/images/orange.png'),
     correctName: 'Ice cream',
   ),
   LetterItem(

@@ -23,6 +23,7 @@ class _TapTheSoundScreenState extends State<TapTheSoundScreen> {
   int _index = 0;
   int _stars = 0;
   LetterOption? _picked;
+  LetterOption? _tapped;
   bool _locked = false;
 
   LetterItem get _item => tapTheSoundLetters[_index];
@@ -43,16 +44,16 @@ class _TapTheSoundScreenState extends State<TapTheSoundScreen> {
 
   Future<void> _onPick(LetterOption option) async {
     if (_locked) return;
-    setState(() => _picked = option);
+    setState(() { _picked = option; _tapped = option; });
 
     if (!_item.isCorrect(option)) {
-      await widget.ttsService.speak('Try again! ${_item.question}');
+      await widget.ttsService.speak('${option.name}! Try again! ${_item.question}');
       return;
     }
 
     _locked = true;
     setState(() => _stars++);
-    await widget.ttsService.speak('Great job! ${option.name}!');
+    await widget.ttsService.speak('${option.name}! Great job!');
     await Future<void>.delayed(const Duration(milliseconds: 1100));
     if (!mounted) return;
 
@@ -62,6 +63,7 @@ class _TapTheSoundScreenState extends State<TapTheSoundScreen> {
       setState(() {
         _index++;
         _picked = null;
+        _tapped = null;
         _locked = false;
       });
       _speakQuestion();
@@ -97,6 +99,7 @@ class _TapTheSoundScreenState extends State<TapTheSoundScreen> {
                 _index = 0;
                 _stars = 0;
                 _picked = null;
+                _tapped = null;
                 _locked = false;
               });
               _speakQuestion();
@@ -274,69 +277,13 @@ class _TapTheSoundScreenState extends State<TapTheSoundScreen> {
 
                 const SizedBox(height: 16),
 
-                // TAP TO HEAR Button — big orange->green pill, white border
-                Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 28),
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [
-                        Color(0xFFFF8A00),
-                        Color(0xFFF5A623),
-                        Color(0xFF7ED321),
-                        Color(0xFF43C93B),
-                      ],
-                      stops: [0, 0.35, 0.72, 1],
-                    ),
-                    borderRadius: BorderRadius.circular(40),
-                    border: Border.all(color: Colors.white, width: 3),
-                    boxShadow: [
-                      BoxShadow(
-                        color: const Color(0xFF2E9E3B).withValues(alpha: 0.55),
-                        blurRadius: 14,
-                        offset: const Offset(0, 7),
-                      ),
-                    ],
-                  ),
-                  child: Material(
-                    color: Colors.transparent,
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(40),
-                      onTap: _speakQuestion,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 22,
-                          vertical: 12,
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Container(
-                              width: 46,
-                              height: 46,
-                              decoration: const BoxDecoration(
-                                color: Colors.white,
-                                shape: BoxShape.circle,
-                              ),
-                              child: const Icon(
-                                Icons.volume_up,
-                                color: Color(0xFF43A047),
-                                size: 26,
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            const Text(
-                              'TAP TO HEAR',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w900,
-                                fontSize: 24,
-                                letterSpacing: 1.4,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
+                // TAP TO HEAR — original Figma exported button asset
+                GestureDetector(
+                  onTap: _speakQuestion,
+                  child: Image.asset(
+                    'assets/images/tap_to_hear_button.png',
+                    width: 330,
+                    fit: BoxFit.contain,
                   ),
                 ),
 
@@ -352,6 +299,7 @@ class _TapTheSoundScreenState extends State<TapTheSoundScreen> {
                         state: _stateFor(_item.left),
                         onTap: () => _onPick(_item.left),
                         highlightColor: _item.color,
+                        showBigName: _tapped == _item.left,
                       ),
                       const SizedBox(width: 16),
                       OptionCard(
@@ -359,6 +307,7 @@ class _TapTheSoundScreenState extends State<TapTheSoundScreen> {
                         state: _stateFor(_item.right),
                         onTap: () => _onPick(_item.right),
                         highlightColor: _item.color,
+                        showBigName: _tapped == _item.right,
                       ),
                     ],
                   ),
@@ -439,7 +388,7 @@ class _TapTheSoundScreenState extends State<TapTheSoundScreen> {
                         ),
                       ),
                       const SizedBox(width: 6),
-                      const _BlueMascot(),
+                      Image.asset('assets/images/mascot_blue.png', width: 76, height: 76, fit: BoxFit.contain),
                     ],
                   ),
                 ),
@@ -450,128 +399,4 @@ class _TapTheSoundScreenState extends State<TapTheSoundScreen> {
       ),
     );
   }
-}
-
-/// Blue round mascot with orange hat and waving hand, like screenshot.
-class _BlueMascot extends StatelessWidget {
-  const _BlueMascot();
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 76,
-      height: 84,
-      child: Stack(
-        clipBehavior: Clip.none,
-        alignment: Alignment.bottomCenter,
-        children: [
-          // body
-          Container(
-            width: 68,
-            height: 62,
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [Color(0xFF4FC3F7), Color(0xFF039BE5)],
-              ),
-              borderRadius: BorderRadius.circular(34),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.18),
-                  blurRadius: 6,
-                  offset: const Offset(0, 3),
-                ),
-              ],
-            ),
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                // eyes
-                Positioned(
-                  top: 20,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [_eye(), const SizedBox(width: 8), _eye()],
-                  ),
-                ),
-                // smile
-                const Positioned(
-                  top: 38,
-                  child: Icon(
-                    Icons.sentiment_satisfied_alt,
-                    color: Color(0xFF01579B),
-                    size: 22,
-                  ),
-                ),
-                // rosy cheeks
-                Positioned(left: 8, top: 36, child: _cheek()),
-                Positioned(right: 8, top: 36, child: _cheek()),
-              ],
-            ),
-          ),
-          // orange hat
-          Positioned(
-            top: 6,
-            child: Container(
-              width: 42,
-              height: 18,
-              decoration: const BoxDecoration(
-                color: Color(0xFFFF9800),
-                borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-              ),
-            ),
-          ),
-          Positioned(
-            top: 0,
-            child: Container(
-              width: 10,
-              height: 10,
-              decoration: const BoxDecoration(
-                color: Color(0xFFF4511E),
-                shape: BoxShape.circle,
-              ),
-            ),
-          ),
-          // waving hand
-          Positioned(
-            left: -2,
-            top: 34,
-            child: Transform.rotate(
-              angle: -0.5,
-              child: const Text('👋', style: TextStyle(fontSize: 20)),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _eye() => Container(
-    width: 15,
-    height: 17,
-    decoration: const BoxDecoration(
-      color: Colors.white,
-      shape: BoxShape.circle,
-    ),
-    child: Center(
-      child: Container(
-        width: 7,
-        height: 9,
-        decoration: const BoxDecoration(
-          color: Color(0xFF263238),
-          shape: BoxShape.circle,
-        ),
-      ),
-    ),
-  );
-
-  Widget _cheek() => Container(
-    width: 10,
-    height: 6,
-    decoration: BoxDecoration(
-      color: const Color(0xFFFFAB91).withValues(alpha: 0.8),
-      borderRadius: BorderRadius.circular(6),
-    ),
-  );
 }
