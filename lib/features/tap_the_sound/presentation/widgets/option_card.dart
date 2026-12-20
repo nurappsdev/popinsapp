@@ -5,6 +5,9 @@ import '../../domain/letter_item.dart';
 
 enum OptionState { idle, correct, wrong }
 
+/// White rounded card like screenshot: cute illustration center,
+/// light grey pill label below with first letter orange/red,
+/// soft shadow and light green bottom edge.
 class OptionCard extends StatelessWidget {
   const OptionCard({
     required this.option,
@@ -24,8 +27,9 @@ class OptionCard extends StatelessWidget {
     final borderColor = switch (state) {
       OptionState.correct => AppColors.green,
       OptionState.wrong => Colors.redAccent,
-      OptionState.idle => Colors.transparent,
+      OptionState.idle => Colors.white,
     };
+    final name = option.name;
 
     return Expanded(
       child: GestureDetector(
@@ -36,31 +40,70 @@ class OptionCard extends StatelessWidget {
           curve: Curves.elasticOut,
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 250),
-            height: 140,
+            height: 196,
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(28),
               border: Border.all(color: borderColor, width: 4),
               boxShadow: [
-                BoxShadow(
-                  color: AppColors.green.withValues(alpha: 0.25),
-                  blurRadius: 16,
-                  offset: const Offset(0, 8),
-                ),
+                // light green bottom edge
                 const BoxShadow(
-                  color: Colors.black12,
-                  blurRadius: 6,
-                  offset: Offset(0, 2),
+                  color: Color(0xFFB9D97A),
+                  offset: Offset(0, 7),
+                  blurRadius: 0,
+                ),
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.14),
+                  blurRadius: 14,
+                  offset: const Offset(0, 10),
                 ),
               ],
             ),
             child: Stack(
-              alignment: Alignment.center,
               children: [
-                Center(
-                  child: Text(
-                    option.emoji,
-                    style: const TextStyle(fontSize: 72),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 14, 12, 14),
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: Center(
+                          child: Text(
+                            option.emoji,
+                            style: const TextStyle(fontSize: 78),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      // light grey pill label
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(vertical: 9),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFEEF2F3),
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: RichText(
+                          textAlign: TextAlign.center,
+                          text: TextSpan(
+                            style: const TextStyle(
+                              color: Color(0xFF263238),
+                              fontSize: 18,
+                              fontWeight: FontWeight.w800,
+                            ),
+                            children: [
+                              TextSpan(
+                                text: name.substring(0, 1),
+                                style: const TextStyle(
+                                  color: Color(0xFFF4511E),
+                                  fontWeight: FontWeight.w900,
+                                ),
+                              ),
+                              TextSpan(text: name.substring(1)),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 if (state == OptionState.correct)

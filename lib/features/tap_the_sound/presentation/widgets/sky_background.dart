@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
-/// Sky gradient + soft white clouds + yellow sparkles, like Figma.
+/// Screenshot background: light cyan top -> mint/light green middle ->
+/// bright green bottom, with soft clouds, sparkles and a darker green
+/// wave footer at the very bottom.
 class SkyBackground extends StatelessWidget {
   const SkyBackground({super.key});
   @override
@@ -20,43 +22,67 @@ class _SkyPainter extends CustomPainter {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            Color(0xFF9ADCF7),
-            Color(0xFFB3E5FC),
-            Color(0xFFE0F7FA),
-            Color(0xFFDCF5D2),
+            Color(0xFFA8E6E0), // light cyan top
+            Color(0xFFB5EAD7), // mint
+            Color(0xFFA9E5A0), // light green middle
+            Color(0xFF7ED957), // bright green lower
+            Color(0xFF58C94C), // bright green bottom
           ],
-          stops: [0, 0.35, 0.7, 1],
+          stops: [0, 0.32, 0.58, 0.82, 1],
         ).createShader(rect),
     );
 
-    // clouds: top-right (cut off, flat bottom), left-middle, right edge
+    // soft clouds (subtle, top area like Figma)
     _cloud(
       canvas,
-      Offset(size.width * 0.78, size.height * 0.10),
-      size.width * 0.62,
+      Offset(size.width * 0.82, size.height * 0.09),
+      size.width * 0.58,
     );
     _cloud(
       canvas,
-      Offset(size.width * 0.10, size.height * 0.30),
-      size.width * 0.52,
+      Offset(size.width * 0.08, size.height * 0.27),
+      size.width * 0.46,
     );
     _cloud(
       canvas,
-      Offset(size.width * 1.02, size.height * 0.34),
-      size.width * 0.40,
+      Offset(size.width * 1.04, size.height * 0.32),
+      size.width * 0.36,
     );
 
     // yellow 4-point sparkles
-    _sparkle(canvas, Offset(size.width * 0.82, size.height * 0.16), 13);
-    _sparkle(canvas, Offset(size.width * 0.88, size.height * 0.30), 16);
-    _sparkle(canvas, Offset(size.width * 0.08, size.height * 0.42), 11);
-    _sparkle(canvas, Offset(size.width * 0.20, size.height * 0.13), 9);
+    _sparkle(canvas, Offset(size.width * 0.84, size.height * 0.16), 12);
+    _sparkle(canvas, Offset(size.width * 0.10, size.height * 0.40), 10);
+    _sparkle(canvas, Offset(size.width * 0.20, size.height * 0.12), 8);
+
+    // green wave footer: light wave behind, darker wave in front
+    _wave(canvas, size, size.height * 0.885, 26, const Color(0xFF4FC94A));
+    _wave(canvas, size, size.height * 0.925, 30, const Color(0xFF35B73E));
+  }
+
+  void _wave(Canvas canvas, Size size, double top, double amp, Color color) {
+    final path = Path()
+      ..moveTo(0, top + amp * 0.4)
+      ..quadraticBezierTo(
+        size.width * 0.25,
+        top - amp,
+        size.width * 0.52,
+        top + amp * 0.25,
+      )
+      ..quadraticBezierTo(
+        size.width * 0.78,
+        top + amp * 1.15,
+        size.width,
+        top - amp * 0.25,
+      )
+      ..lineTo(size.width, size.height)
+      ..lineTo(0, size.height)
+      ..close();
+    canvas.drawPath(path, Paint()..color = color);
   }
 
   void _cloud(Canvas canvas, Offset center, double w) {
     final h = w * 0.34;
     final path = Path();
-    // flat-bottom cloud made of bumps
     path.moveTo(center.dx - w / 2, center.dy + h / 2);
     path.arcToPoint(
       Offset(center.dx - w * 0.28, center.dy - h * 0.25),
@@ -81,11 +107,11 @@ class _SkyPainter extends CustomPainter {
     path.close();
     canvas.drawPath(
       path.shift(const Offset(0, 4)),
-      Paint()..color = Colors.black.withValues(alpha: 0.05),
+      Paint()..color = Colors.black.withValues(alpha: 0.04),
     );
     canvas.drawPath(
       path,
-      Paint()..color = Colors.white.withValues(alpha: 0.96),
+      Paint()..color = Colors.white.withValues(alpha: 0.85),
     );
   }
 
