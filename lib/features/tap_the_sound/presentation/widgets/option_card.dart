@@ -15,6 +15,7 @@ class OptionCard extends StatelessWidget {
     required this.onTap,
     required this.highlightColor,
     this.showBigName = false,
+    this.showLabel = false,
     super.key,
   });
 
@@ -23,6 +24,10 @@ class OptionCard extends StatelessWidget {
   final VoidCallback onTap;
   final Color highlightColor;
   final bool showBigName;
+
+  /// The name label under the picture stays hidden while the child is
+  /// guessing, and only animates in after the correct picture is tapped.
+  final bool showLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -83,34 +88,56 @@ class OptionCard extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 8),
-                      // light grey pill label
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.symmetric(vertical: 9),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFEEF2F3),
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        child: RichText(
-                          textAlign: TextAlign.center,
-                          text: TextSpan(
-                            style: const TextStyle(
-                              color: Color(0xFF263238),
-                              fontSize: 18,
-                              fontWeight: FontWeight.w800,
-                            ),
-                            children: [
-                              TextSpan(
-                                text: name.substring(0, 1),
-                                style: const TextStyle(
-                                  color: Color(0xFFF4511E),
-                                  fontWeight: FontWeight.w900,
-                                ),
+                      // Name label: hidden while guessing (picture only),
+                      // pops in with animation once the correct one is
+                      // tapped. Space is reserved so the card does not jump.
+                      AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 450),
+                        switchInCurve: Curves.elasticOut,
+                        transitionBuilder: (child, animation) =>
+                            ScaleTransition(
+                              scale: animation,
+                              child: FadeTransition(
+                                opacity: animation,
+                                child: child,
                               ),
-                              TextSpan(text: name.substring(1)),
-                            ],
-                          ),
-                        ),
+                            ),
+                        child: showLabel
+                            ? Container(
+                                key: const ValueKey('label'),
+                                width: double.infinity,
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 9,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFFEEF2F3),
+                                  borderRadius: BorderRadius.circular(14),
+                                ),
+                                child: RichText(
+                                  textAlign: TextAlign.center,
+                                  text: TextSpan(
+                                    style: const TextStyle(
+                                      color: Color(0xFF263238),
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                    children: [
+                                      TextSpan(
+                                        text: name.substring(0, 1),
+                                        style: const TextStyle(
+                                          color: Color(0xFFF4511E),
+                                          fontWeight: FontWeight.w900,
+                                        ),
+                                      ),
+                                      TextSpan(text: name.substring(1)),
+                                    ],
+                                  ),
+                                ),
+                              )
+                            : const SizedBox(
+                                key: ValueKey('no-label'),
+                                height: 40,
+                              ),
                       ),
                     ],
                   ),

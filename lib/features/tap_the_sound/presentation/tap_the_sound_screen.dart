@@ -23,7 +23,10 @@ class _TapTheSoundScreenState extends State<TapTheSoundScreen> {
   int _index = 0;
   int _stars = 0;
   LetterOption? _picked;
-  LetterOption? _tapped;
+
+  /// Name labels stay hidden while guessing; they only reveal (both
+  /// cards, with animation) after the correct picture is tapped.
+  bool _revealed = false;
   bool _locked = false;
 
   LetterItem get _item => tapTheSoundLetters[_index];
@@ -44,17 +47,22 @@ class _TapTheSoundScreenState extends State<TapTheSoundScreen> {
 
   Future<void> _onPick(LetterOption option) async {
     if (_locked) return;
-    setState(() { _picked = option; _tapped = option; });
+    setState(() => _picked = option);
 
     if (!_item.isCorrect(option)) {
-      await widget.ttsService.speak('${option.name}! Try again! ${_item.question}');
+      // Wrong tap: no name text is revealed, just say it is wrong.
+      await widget.ttsService.speak('Oops! Try again! ${_item.question}');
       return;
     }
 
     _locked = true;
-    setState(() => _stars++);
+    setState(() {
+      _stars++;
+      _revealed = true;
+    });
     await widget.ttsService.speak('${option.name}! Great job!');
-    await Future<void>.delayed(const Duration(milliseconds: 1100));
+    // Give the child time to see both name labels pop in.
+    await Future<void>.delayed(const Duration(milliseconds: 1800));
     if (!mounted) return;
 
     if (_isLast) {
@@ -63,7 +71,7 @@ class _TapTheSoundScreenState extends State<TapTheSoundScreen> {
       setState(() {
         _index++;
         _picked = null;
-        _tapped = null;
+        _revealed = false;
         _locked = false;
       });
       _speakQuestion();
@@ -99,7 +107,7 @@ class _TapTheSoundScreenState extends State<TapTheSoundScreen> {
                 _index = 0;
                 _stars = 0;
                 _picked = null;
-                _tapped = null;
+                _revealed = false;
                 _locked = false;
               });
               _speakQuestion();
@@ -299,7 +307,8 @@ class _TapTheSoundScreenState extends State<TapTheSoundScreen> {
                         state: _stateFor(_item.left),
                         onTap: () => _onPick(_item.left),
                         highlightColor: _item.color,
-                        showBigName: _tapped == _item.left,
+                        showLabel: _revealed,
+                        showBigName: _revealed && _item.isCorrect(_item.left),
                       ),
                       const SizedBox(width: 16),
                       OptionCard(
@@ -307,7 +316,8 @@ class _TapTheSoundScreenState extends State<TapTheSoundScreen> {
                         state: _stateFor(_item.right),
                         onTap: () => _onPick(_item.right),
                         highlightColor: _item.color,
-                        showBigName: _tapped == _item.right,
+                        showLabel: _revealed,
+                        showBigName: _revealed && _item.isCorrect(_item.right),
                       ),
                     ],
                   ),
@@ -388,7 +398,12 @@ class _TapTheSoundScreenState extends State<TapTheSoundScreen> {
                         ),
                       ),
                       const SizedBox(width: 6),
-                      Image.asset('assets/images/mascot_blue.png', width: 76, height: 76, fit: BoxFit.contain),
+                      Image.asset(
+                        'assets/images/mascot_blue.png',
+                        width: 76,
+                        height: 76,
+                        fit: BoxFit.contain,
+                      ),
                     ],
                   ),
                 ),
