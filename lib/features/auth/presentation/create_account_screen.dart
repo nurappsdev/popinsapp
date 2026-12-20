@@ -32,12 +32,10 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   }
 
   void _submit() {
-    if (!(_formKey.currentState?.validate() ?? false)) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please fix the errors above')),
-      );
-      return;
-    }
+    // Temporary, until the API is ready: clicking Create Account goes
+    // straight to Setup Profile without validation/API call.
+    // TODO(api): validate the form and call the create-account API here,
+    // then navigate to Setup Profile on success.
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
         builder: (_) => SetupProfileScreen(ttsService: widget.ttsService),

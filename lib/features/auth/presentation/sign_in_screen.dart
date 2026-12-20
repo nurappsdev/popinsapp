@@ -100,7 +100,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   ),
                 ),
                 const SizedBox(height: 20),
-                AuthGradientButton(label: 'Create Account', onTap: _submit),
+                AuthGradientButton(label: 'Sign in', onTap: _submit),
                 SizedBox(height: height * 0.036),
               ],
             ),
