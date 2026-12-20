@@ -121,28 +121,36 @@ class _FindTheFriendScreenState extends State<FindTheFriendScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final width = size.width;
+    final height = size.height;
     return Scaffold(
       body: Stack(
         children: [
           const Positioned.fill(child: CustomPaint(painter: _FindBackground())),
           SafeArea(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(18, 10, 18, 22),
+              padding: EdgeInsets.fromLTRB(
+                width * 0.045,
+                height * 0.012,
+                width * 0.045,
+                height * 0.026,
+              ),
               child: Column(
                 children: [
                   _topBar(context),
-                  const SizedBox(height: 26),
+                  SizedBox(height: height * 0.03),
                   _listenHeader(),
-                  const SizedBox(height: 18),
+                  SizedBox(height: height * 0.02),
                   _voiceBar(),
                   const Spacer(),
-                  _bigWord(),
-                  const SizedBox(height: 26),
+                  _bigWord(width),
+                  SizedBox(height: height * 0.03),
                   Row(
                     children: [
-                      _optionCard(_round.left),
-                      const SizedBox(width: 18),
-                      _optionCard(_round.right),
+                      _optionCard(_round.left, height),
+                      SizedBox(width: width * 0.045),
+                      _optionCard(_round.right, height),
                     ],
                   ),
                   const Spacer(),
@@ -408,7 +416,7 @@ class _FindTheFriendScreenState extends State<FindTheFriendScreen> {
     );
   }
 
-  Widget _bigWord() {
+  Widget _bigWord(double width) {
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 350),
       transitionBuilder: (child, animation) => ScaleTransition(
@@ -419,7 +427,7 @@ class _FindTheFriendScreenState extends State<FindTheFriendScreen> {
         _round.word,
         key: ValueKey(_round.word),
         style: TextStyle(
-          fontSize: 76,
+          fontSize: (width * 0.185).clamp(54.0, 84.0),
           fontWeight: FontWeight.w900,
           letterSpacing: 4,
           color: _green,
@@ -435,7 +443,7 @@ class _FindTheFriendScreenState extends State<FindTheFriendScreen> {
     );
   }
 
-  Widget _optionCard(FindOption option) {
+  Widget _optionCard(FindOption option, double height) {
     final isPicked = _picked == option;
     final correct = _round.isCorrect(option);
     final borderColor = !isPicked
@@ -453,7 +461,7 @@ class _FindTheFriendScreenState extends State<FindTheFriendScreen> {
           curve: Curves.elasticOut,
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 250),
-            height: 168,
+            height: (height * 0.185).clamp(132.0, 190.0),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(26),
@@ -473,7 +481,7 @@ class _FindTheFriendScreenState extends State<FindTheFriendScreen> {
                     padding: const EdgeInsets.all(14),
                     child: Image.asset(
                       option.imageAsset,
-                      height: 128,
+                      height: (height * 0.185).clamp(132.0, 190.0) - 40,
                       fit: BoxFit.contain,
                       errorBuilder: (context, error, stackTrace) => Text(
                         option.emoji,
