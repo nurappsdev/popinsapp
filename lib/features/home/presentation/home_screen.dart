@@ -34,11 +34,23 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final width = size.width;
+    final height = size.height;
+    final horizontalPadding = (width * 0.04).clamp(14.0, 28.0);
+    final sectionGap = (height * 0.024).clamp(16.0, 28.0);
+    final gameImageHeight = (height * 0.105).clamp(78.0, 112.0);
+    final bookCoverHeight = (height * 0.13).clamp(96.0, 140.0);
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 10, 16, 28),
+          padding: EdgeInsets.fromLTRB(
+            horizontalPadding,
+            height * 0.012,
+            horizontalPadding,
+            height * 0.032,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -47,7 +59,7 @@ class HomeScreen extends StatelessWidget {
               const _WelcomeCard(),
               const SizedBox(height: 12),
               const _AgeRow(),
-              const SizedBox(height: 20),
+              SizedBox(height: sectionGap),
               const _SectionTitle(title: 'Logic, Math & Speech'),
               const SizedBox(height: 10),
               Row(
@@ -64,6 +76,7 @@ class HomeScreen extends StatelessWidget {
                       borderColor: const Color(0xFF37B6E8),
                       tagColor: const Color(0xFF37B6E8),
                       playColor: const Color(0xFF37B6E8),
+                      imageHeight: gameImageHeight,
                       onTap: () => _openFindTheFriend(context),
                     ),
                   ),
@@ -79,37 +92,40 @@ class HomeScreen extends StatelessWidget {
                       borderColor: const Color(0xFFFF8A2A),
                       tagColor: const Color(0xFFFF8A2A),
                       playColor: const Color(0xFFFF8A2A),
+                      imageHeight: gameImageHeight,
                       onTap: () => _openTapTheSound(context),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 22),
+              SizedBox(height: sectionGap),
               const _SectionTitle(title: 'Books'),
               const SizedBox(height: 10),
-              const Row(
+              Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
                     child: _BookCard(
                       imageAsset: 'assets/images/home_book_princess.png',
                       title: 'Frances can PLAY',
+                      coverHeight: bookCoverHeight,
                     ),
                   ),
-                  SizedBox(width: 12),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: _BookCard(
                       imageAsset: 'assets/images/home_book_gillie.png',
                       title: 'Gillie can count',
+                      coverHeight: bookCoverHeight,
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 22),
+              SizedBox(height: sectionGap),
               const _SectionTitle(title: 'Bed Time Stories'),
               const SizedBox(height: 10),
               Container(
-                height: 170,
+                height: (height * 0.19).clamp(140.0, 210.0),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: const Color(0xFFF4FFF2),
@@ -127,7 +143,7 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 22),
+              SizedBox(height: sectionGap),
               const _TreasureSection(),
             ],
           ),
@@ -414,6 +430,7 @@ class _GameCard extends StatelessWidget {
     required this.borderColor,
     required this.tagColor,
     required this.playColor,
+    required this.imageHeight,
     required this.onTap,
   });
 
@@ -426,6 +443,7 @@ class _GameCard extends StatelessWidget {
   final Color borderColor;
   final Color tagColor;
   final Color playColor;
+  final double imageHeight;
   final VoidCallback onTap;
 
   @override
@@ -467,10 +485,13 @@ class _GameCard extends StatelessWidget {
             Center(
               child: Image.asset(
                 imageAsset,
-                height: 92,
+                height: imageHeight,
                 fit: BoxFit.contain,
-                errorBuilder: (_, _, _) =>
-                    Image.asset(fallbackAsset, height: 92, fit: BoxFit.contain),
+                errorBuilder: (_, _, _) => Image.asset(
+                  fallbackAsset,
+                  height: imageHeight,
+                  fit: BoxFit.contain,
+                ),
               ),
             ),
             const SizedBox(height: 8),
@@ -524,10 +545,15 @@ class _GameCard extends StatelessWidget {
 }
 
 class _BookCard extends StatelessWidget {
-  const _BookCard({required this.imageAsset, required this.title});
+  const _BookCard({
+    required this.imageAsset,
+    required this.title,
+    required this.coverHeight,
+  });
 
   final String imageAsset;
   final String title;
+  final double coverHeight;
 
   @override
   Widget build(BuildContext context) {
@@ -545,11 +571,11 @@ class _BookCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
             child: Image.asset(
               imageAsset,
-              height: 118,
+              height: coverHeight,
               width: double.infinity,
               fit: BoxFit.cover,
               errorBuilder: (_, _, _) => Container(
-                height: 118,
+                height: coverHeight,
                 color: const Color(0xFFFFF3D6),
                 alignment: Alignment.center,
                 child: const Icon(
