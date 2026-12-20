@@ -5,12 +5,16 @@ import '../../domain/letter_item.dart';
 
 enum OptionState { idle, correct, wrong }
 
+/// White rounded card like screenshot: cute illustration center,
+/// light grey pill label below with first letter orange/red,
+/// soft shadow and light green bottom edge.
 class OptionCard extends StatelessWidget {
   const OptionCard({
     required this.option,
     required this.state,
     required this.onTap,
     required this.highlightColor,
+    this.showBigName = false,
     super.key,
   });
 
@@ -18,60 +22,165 @@ class OptionCard extends StatelessWidget {
   final OptionState state;
   final VoidCallback onTap;
   final Color highlightColor;
+  final bool showBigName;
 
   @override
   Widget build(BuildContext context) {
     final borderColor = switch (state) {
       OptionState.correct => AppColors.green,
       OptionState.wrong => Colors.redAccent,
-      OptionState.idle => Colors.transparent,
+      OptionState.idle => Colors.white,
     };
+    final name = option.name;
 
     return Expanded(
       child: GestureDetector(
         onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 250),
-          height: 140,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(28),
-            border: Border.all(color: borderColor, width: 4),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.green.withOpacity(0.25),
-                blurRadius: 16,
-                offset: const Offset(0, 8),
-              ),
-              const BoxShadow(
-                color: Colors.black12,
-                blurRadius: 6,
-                offset: Offset(0, 2),
-              ),
-            ],
-          ),
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              Center(
-                child: Text(
-                  option.emoji,
-                  style: const TextStyle(fontSize: 72),
+        child: AnimatedScale(
+          scale: state == OptionState.correct ? 1.06 : 1.0,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.elasticOut,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 250),
+            height: 196,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(28),
+              border: Border.all(color: borderColor, width: 4),
+              boxShadow: [
+                // light green bottom edge
+                const BoxShadow(
+                  color: Color(0xFFB9D97A),
+                  offset: Offset(0, 7),
+                  blurRadius: 0,
                 ),
-              ),
-              if (state == OptionState.correct)
-                const Positioned(
-                  top: 8,
-                  right: 8,
-                  child: Icon(Icons.check_circle, color: AppColors.green, size: 30),
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.14),
+                  blurRadius: 14,
+                  offset: const Offset(0, 10),
                 ),
-              if (state == OptionState.wrong)
-                const Positioned(
-                  top: 8,
-                  right: 8,
-                  child: Icon(Icons.cancel, color: Colors.redAccent, size: 30),
+              ],
+            ),
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 14, 12, 14),
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: Center(
+                          child: option.imageAsset != null
+                              ? Image.asset(
+                                  option.imageAsset!,
+                                  height: 104,
+                                  fit: BoxFit.contain,
+                                )
+                              : Text(
+                                  option.emoji,
+                                  style: const TextStyle(fontSize: 78),
+                                ),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      // light grey pill label
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(vertical: 9),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFEEF2F3),
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: RichText(
+                          textAlign: TextAlign.center,
+                          text: TextSpan(
+                            style: const TextStyle(
+                              color: Color(0xFF263238),
+                              fontSize: 18,
+                              fontWeight: FontWeight.w800,
+                            ),
+                            children: [
+                              TextSpan(
+                                text: name.substring(0, 1),
+                                style: const TextStyle(
+                                  color: Color(0xFFF4511E),
+                                  fontWeight: FontWeight.w900,
+                                ),
+                              ),
+                              TextSpan(text: name.substring(1)),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-            ],
+                if (showBigName)
+                  Positioned(
+                    top: -34,
+                    left: 0,
+                    right: 0,
+                    child: Center(
+                      child: TweenAnimationBuilder<double>(
+                        tween: Tween(begin: 0.4, end: 1),
+                        duration: const Duration(milliseconds: 350),
+                        curve: Curves.elasticOut,
+                        builder: (context, scale, child) =>
+                            Transform.scale(scale: scale, child: child),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 20,
+                            vertical: 8,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFF2933B),
+                            borderRadius: BorderRadius.circular(24),
+                            border: Border.all(
+                              color: const Color(0xFFFEF9C3),
+                              width: 3,
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.2),
+                                blurRadius: 10,
+                                offset: const Offset(0, 5),
+                              ),
+                            ],
+                          ),
+                          child: Text(
+                            name,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 28,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                if (state == OptionState.correct)
+                  const Positioned(
+                    top: 8,
+                    right: 8,
+                    child: Icon(
+                      Icons.check_circle,
+                      color: AppColors.green,
+                      size: 30,
+                    ),
+                  ),
+                if (state == OptionState.wrong)
+                  const Positioned(
+                    top: 8,
+                    right: 8,
+                    child: Icon(
+                      Icons.cancel,
+                      color: Colors.redAccent,
+                      size: 30,
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),
