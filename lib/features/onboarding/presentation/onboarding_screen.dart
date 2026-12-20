@@ -12,27 +12,32 @@ class OnboardingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final width = size.width;
+    final height = size.height;
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
+          padding: EdgeInsets.symmetric(
+            horizontal: (width * 0.06).clamp(18.0, 32.0),
+          ),
           child: Column(
             children: [
-              const SizedBox(height: 16),
-              const _Collage(),
-              const SizedBox(height: 36),
-              const Text(
+              SizedBox(height: height * 0.018),
+              _Collage(collageHeight: (height * 0.42).clamp(280.0, 380.0)),
+              SizedBox(height: height * 0.04),
+              Text(
                 'Play, Learn, & Grow',
                 style: TextStyle(
-                  fontSize: 28,
+                  fontSize: (width * 0.068).clamp(24.0, 32.0),
                   fontWeight: FontWeight.w900,
                   color: AppColors.darkGreen,
                 ),
               ),
-              const SizedBox(height: 12),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 24),
+              SizedBox(height: height * 0.014),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: width * 0.06),
                 child: Text(
                   'Turn every game into a fun learning adventure.',
                   textAlign: TextAlign.center,
@@ -53,7 +58,7 @@ class OnboardingScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: height * 0.018),
               _GradientButton(
                 label: 'Create Account',
                 colors: const [Color(0xFFFFB25E), Color(0xFFFF8A2A)],
@@ -63,7 +68,7 @@ class OnboardingScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 32),
+              SizedBox(height: height * 0.036),
             ],
           ),
         ),
@@ -73,12 +78,14 @@ class OnboardingScreen extends StatelessWidget {
 }
 
 class _Collage extends StatelessWidget {
-  const _Collage();
+  const _Collage({required this.collageHeight});
+
+  final double collageHeight;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 340,
+      height: collageHeight,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

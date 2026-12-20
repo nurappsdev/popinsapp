@@ -47,21 +47,26 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final width = size.width;
+    final height = size.height;
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 28),
+          padding: EdgeInsets.symmetric(
+            horizontal: (width * 0.07).clamp(20.0, 36.0),
+          ),
           child: Form(
             key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const SizedBox(height: 14),
+                SizedBox(height: height * 0.016),
                 const AuthBackButton(),
-                const SizedBox(height: 22),
+                SizedBox(height: height * 0.025),
                 const AuthHeader(title: 'Create Account'),
-                const SizedBox(height: 30),
+                SizedBox(height: height * 0.034),
                 AuthTextField(
                   label: 'Enter your name',
                   controller: _nameController,
@@ -87,16 +92,19 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                   label: 'Password',
                   controller: _confirmController,
                   isPassword: true,
-                  validator: (value) =>
-                      AuthValidator.confirmPassword(value, _passwordController.text),
+                  validator: (value) => AuthValidator.confirmPassword(
+                    value,
+                    _passwordController.text,
+                  ),
                 ),
-                const SizedBox(height: 24),
+                SizedBox(height: height * 0.027),
                 AuthSwitchLink(
                   question: 'Already have an account ?',
                   action: 'Sign in',
                   onTap: () => Navigator.of(context).pushReplacement(
                     MaterialPageRoute<void>(
-                      builder: (_) => SignInScreen(ttsService: widget.ttsService),
+                      builder: (_) =>
+                          SignInScreen(ttsService: widget.ttsService),
                     ),
                   ),
                 ),
@@ -104,7 +112,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                 AuthGradientButton(label: 'Create Account', onTap: _submit),
                 const SizedBox(height: 22),
                 const SocialButtons(),
-                const SizedBox(height: 32),
+                SizedBox(height: height * 0.036),
               ],
             ),
           ),

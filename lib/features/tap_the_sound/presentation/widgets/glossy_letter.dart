@@ -9,20 +9,23 @@ class GlossyLetter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final width = size.width;
+    final height = size.height;
     final light = Color.lerp(color, const Color(0xFFB3E5FC), 0.45)!;
     final mid = color;
     final dark = Color.lerp(color, Colors.black, 0.35)!;
-    const size = 170.0;
+    final letterSize = (width * 0.41).clamp(132.0, 180.0);
     TextStyle base(Color c) => TextStyle(
-      fontSize: size,
+      fontSize: letterSize,
       height: 1,
       fontWeight: FontWeight.w900,
       color: c,
       letterSpacing: -2,
     );
     return SizedBox(
-      width: 230,
-      height: 200,
+      width: (width * 0.56).clamp(190.0, 250.0),
+      height: (height * 0.23).clamp(168.0, 220.0),
       child: Stack(
         alignment: Alignment.center,
         children: [

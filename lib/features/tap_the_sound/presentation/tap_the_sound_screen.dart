@@ -152,6 +152,9 @@ class _TapTheSoundScreenState extends State<TapTheSoundScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final width = size.width;
+    final height = size.height;
     return Scaffold(
       body: Stack(
         children: [
@@ -162,7 +165,12 @@ class _TapTheSoundScreenState extends State<TapTheSoundScreen> {
               children: [
                 // Top Bar
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                  padding: EdgeInsets.fromLTRB(
+                    width * 0.04,
+                    height * 0.014,
+                    width * 0.04,
+                    0,
+                  ),
                   child: Row(
                     children: [
                       // Back button
@@ -308,14 +316,14 @@ class _TapTheSoundScreenState extends State<TapTheSoundScreen> {
 
                 GlossyLetter(letter: _item.letter, color: _item.color),
 
-                const SizedBox(height: 16),
+                SizedBox(height: height * 0.018),
 
                 // TAP TO HEAR — original Figma exported button asset
                 GestureDetector(
                   onTap: _speakQuestion,
                   child: Image.asset(
                     'assets/images/tap_to_hear_button.png',
-                    width: 330,
+                    width: (width * 0.8).clamp(260.0, 360.0),
                     fit: BoxFit.contain,
                   ),
                 ),
@@ -324,7 +332,7 @@ class _TapTheSoundScreenState extends State<TapTheSoundScreen> {
 
                 // Option Cards
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  padding: EdgeInsets.symmetric(horizontal: width * 0.05),
                   child: Row(
                     children: [
                       OptionCard(
@@ -335,7 +343,7 @@ class _TapTheSoundScreenState extends State<TapTheSoundScreen> {
                         showLabel: _revealed,
                         showBigName: _revealed && _item.isCorrect(_item.left),
                       ),
-                      const SizedBox(width: 16),
+                      SizedBox(width: width * 0.04),
                       OptionCard(
                         option: _item.right,
                         state: _stateFor(_item.right),
@@ -352,7 +360,12 @@ class _TapTheSoundScreenState extends State<TapTheSoundScreen> {
 
                 // Bottom speech bubble + blue mascot on green wave
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 12, 26),
+                  padding: EdgeInsets.fromLTRB(
+                    width * 0.04,
+                    0,
+                    width * 0.03,
+                    height * 0.03,
+                  ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
@@ -425,8 +438,8 @@ class _TapTheSoundScreenState extends State<TapTheSoundScreen> {
                       const SizedBox(width: 6),
                       Image.asset(
                         'assets/images/mascot_blue.png',
-                        width: 76,
-                        height: 76,
+                        width: (width * 0.185).clamp(60.0, 88.0),
+                        height: (width * 0.185).clamp(60.0, 88.0),
                         fit: BoxFit.contain,
                       ),
                     ],

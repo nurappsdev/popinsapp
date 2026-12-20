@@ -61,15 +61,20 @@ class _SetupProfileScreenState extends State<SetupProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final width = size.width;
+    final height = size.height;
     final step = _step;
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
+          padding: EdgeInsets.symmetric(
+            horizontal: (width * 0.06).clamp(18.0, 32.0),
+          ),
           child: Column(
             children: [
-              const SizedBox(height: 12),
+              SizedBox(height: height * 0.014),
               Row(
                 children: [
                   _BackButton(onTap: _back),
@@ -95,7 +100,7 @@ class _SetupProfileScreenState extends State<SetupProfileScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: 28),
+              SizedBox(height: height * 0.032),
               if (step.subtitle != null) ...[
                 Text(
                   step.subtitle!,
@@ -112,16 +117,22 @@ class _SetupProfileScreenState extends State<SetupProfileScreen> {
               Text(
                 step.question,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 27,
+                style: TextStyle(
+                  fontSize: (width * 0.066).clamp(23.0, 30.0),
                   fontWeight: FontWeight.w900,
                   color: AppColors.darkGreen,
                   height: 1.25,
                 ),
               ),
               const SizedBox(height: 20),
-              Expanded(child: _StepBody(step: step, onSelect: _select, selected: _answers[_index])),
-              const SizedBox(height: 24),
+              Expanded(
+                child: _StepBody(
+                  step: step,
+                  onSelect: _select,
+                  selected: _answers[_index],
+                ),
+              ),
+              SizedBox(height: height * 0.027),
             ],
           ),
         ),
@@ -147,7 +158,11 @@ class _BackButton extends StatelessWidget {
           color: Colors.white,
           border: Border.all(color: AppColors.green, width: 2),
           boxShadow: const [
-            BoxShadow(color: Color(0xFFB9F2B0), blurRadius: 10, offset: Offset(0, 3)),
+            BoxShadow(
+              color: Color(0xFFB9F2B0),
+              blurRadius: 10,
+              offset: Offset(0, 3),
+            ),
           ],
         ),
         child: const Icon(Icons.arrow_back, color: Colors.black87),
@@ -157,7 +172,11 @@ class _BackButton extends StatelessWidget {
 }
 
 class _StepBody extends StatelessWidget {
-  const _StepBody({required this.step, required this.onSelect, required this.selected});
+  const _StepBody({
+    required this.step,
+    required this.onSelect,
+    required this.selected,
+  });
 
   final SetupStep step;
   final ValueChanged<String> onSelect;
@@ -171,25 +190,40 @@ class _StepBody extends StatelessWidget {
     return Column(
       children: [
         if (step.imageAsset != null)
-          Expanded(
-            child: Image.asset(step.imageAsset!, fit: BoxFit.contain),
-          )
+          Expanded(child: Image.asset(step.imageAsset!, fit: BoxFit.contain))
         else
           const Spacer(),
         const SizedBox(height: 20),
         if (step.isYesNo)
           Row(
             children: [
-              Expanded(child: _Pill(label: 'No', isNo: true, selected: selected == 'No', onTap: () => onSelect('No'))),
+              Expanded(
+                child: _Pill(
+                  label: 'No',
+                  isNo: true,
+                  selected: selected == 'No',
+                  onTap: () => onSelect('No'),
+                ),
+              ),
               const SizedBox(width: 16),
-              Expanded(child: _Pill(label: 'Yes', selected: selected == 'Yes', onTap: () => onSelect('Yes'))),
+              Expanded(
+                child: _Pill(
+                  label: 'Yes',
+                  selected: selected == 'Yes',
+                  onTap: () => onSelect('Yes'),
+                ),
+              ),
             ],
           )
         else
           ...step.options.map(
             (o) => Padding(
               padding: const EdgeInsets.only(bottom: 14),
-              child: _Pill(label: o.label, selected: selected == o.label, onTap: () => onSelect(o.label)),
+              child: _Pill(
+                label: o.label,
+                selected: selected == o.label,
+                onTap: () => onSelect(o.label),
+              ),
             ),
           ),
       ],
@@ -198,7 +232,11 @@ class _StepBody extends StatelessWidget {
 }
 
 class _OptionCards extends StatelessWidget {
-  const _OptionCards({required this.step, required this.onSelect, required this.selected});
+  const _OptionCards({
+    required this.step,
+    required this.onSelect,
+    required this.selected,
+  });
 
   final SetupStep step;
   final ValueChanged<String> onSelect;
@@ -206,6 +244,9 @@ class _OptionCards extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final width = size.width;
+    final height = size.height;
     final options = step.options;
     if (options.length == 3) {
       return Column(
@@ -213,17 +254,33 @@ class _OptionCards extends StatelessWidget {
           Expanded(
             child: Row(
               children: [
-                Expanded(child: _Card(option: options[0], selected: selected == options[0].label, onTap: () => onSelect(options[0].label))),
+                Expanded(
+                  child: _Card(
+                    option: options[0],
+                    selected: selected == options[0].label,
+                    onTap: () => onSelect(options[0].label),
+                  ),
+                ),
                 const SizedBox(width: 16),
-                Expanded(child: _Card(option: options[1], selected: selected == options[1].label, onTap: () => onSelect(options[1].label))),
+                Expanded(
+                  child: _Card(
+                    option: options[1],
+                    selected: selected == options[1].label,
+                    onTap: () => onSelect(options[1].label),
+                  ),
+                ),
               ],
             ),
           ),
           const SizedBox(height: 16),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 40),
-              child: _Card(option: options[2], selected: selected == options[2].label, onTap: () => onSelect(options[2].label)),
+              padding: EdgeInsets.symmetric(horizontal: width * 0.1),
+              child: _Card(
+                option: options[2],
+                selected: selected == options[2].label,
+                onTap: () => onSelect(options[2].label),
+              ),
             ),
           ),
         ],
@@ -236,8 +293,12 @@ class _OptionCards extends StatelessWidget {
           if (i > 0) const SizedBox(width: 16),
           Expanded(
             child: SizedBox(
-              height: 300,
-              child: _Card(option: options[i], selected: selected == options[i].label, onTap: () => onSelect(options[i].label)),
+              height: (height * 0.34).clamp(240.0, 330.0),
+              child: _Card(
+                option: options[i],
+                selected: selected == options[i].label,
+                onTap: () => onSelect(options[i].label),
+              ),
             ),
           ),
         ],
@@ -247,7 +308,11 @@ class _OptionCards extends StatelessWidget {
 }
 
 class _Card extends StatelessWidget {
-  const _Card({required this.option, required this.selected, required this.onTap});
+  const _Card({
+    required this.option,
+    required this.selected,
+    required this.onTap,
+  });
 
   final SetupOption option;
   final bool selected;
@@ -265,12 +330,18 @@ class _Card extends StatelessWidget {
           borderRadius: BorderRadius.circular(28),
           border: Border.all(color: AppColors.green, width: selected ? 3 : 1.5),
           boxShadow: const [
-            BoxShadow(color: Color(0xFFD8F3DC), blurRadius: 12, offset: Offset(0, 4)),
+            BoxShadow(
+              color: Color(0xFFD8F3DC),
+              blurRadius: 12,
+              offset: Offset(0, 4),
+            ),
           ],
         ),
         child: Column(
           children: [
-            Expanded(child: Image.asset(option.imageAsset!, fit: BoxFit.contain)),
+            Expanded(
+              child: Image.asset(option.imageAsset!, fit: BoxFit.contain),
+            ),
             const SizedBox(height: 8),
             Text(
               option.label,
@@ -289,7 +360,12 @@ class _Card extends StatelessWidget {
 }
 
 class _Pill extends StatelessWidget {
-  const _Pill({required this.label, required this.selected, required this.onTap, this.isNo = false});
+  const _Pill({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    this.isNo = false,
+  });
 
   final String label;
   final bool selected;
@@ -310,7 +386,10 @@ class _Pill extends StatelessWidget {
               ? (isNo ? const Color(0xFFFFE3E3) : const Color(0xFFE4F8E0))
               : Colors.white,
           borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: isNo ? Colors.red : AppColors.green, width: selected ? 3 : 1.5),
+          border: Border.all(
+            color: isNo ? Colors.red : AppColors.green,
+            width: selected ? 3 : 1.5,
+          ),
           boxShadow: [
             BoxShadow(
               color: isNo ? const Color(0xFFFFCDD2) : const Color(0xFFD8F3DC),
@@ -322,7 +401,11 @@ class _Pill extends StatelessWidget {
         child: Text(
           label,
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: color),
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
+            color: color,
+          ),
         ),
       ),
     );

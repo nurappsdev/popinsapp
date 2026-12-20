@@ -23,7 +23,11 @@ class AuthBackButton extends StatelessWidget {
             shape: BoxShape.circle,
             border: Border.all(color: _borderGreen, width: 2),
             boxShadow: const [
-              BoxShadow(color: Color(0xFFD8F3DC), blurRadius: 10, offset: Offset(0, 3)),
+              BoxShadow(
+                color: Color(0xFFD8F3DC),
+                blurRadius: 10,
+                offset: Offset(0, 3),
+              ),
             ],
           ),
           child: const Icon(Icons.arrow_back, color: Colors.black87),
@@ -40,20 +44,23 @@ class AuthHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final width = size.width;
+    final height = size.height;
     return Column(
       children: [
         Text(
           title,
           textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontSize: 30,
+          style: TextStyle(
+            fontSize: (width * 0.073).clamp(25.0, 34.0),
             fontWeight: FontWeight.w900,
             color: Color(0xFF145A14),
           ),
         ),
-        const SizedBox(height: 14),
-        const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 28),
+        SizedBox(height: height * 0.016),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: width * 0.07),
           child: Text(
             'Turn every game into a fun learning adventure.',
             textAlign: TextAlign.center,
@@ -119,7 +126,10 @@ class _AuthTextFieldState extends State<AuthTextField> {
             hintStyle: const TextStyle(color: _hintGreen, fontSize: 15),
             filled: true,
             fillColor: Colors.white,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 18,
+            ),
             border: border,
             enabledBorder: border,
             focusedBorder: border.copyWith(
@@ -134,7 +144,9 @@ class _AuthTextFieldState extends State<AuthTextField> {
             suffixIcon: widget.isPassword
                 ? IconButton(
                     icon: Icon(
-                      _obscured ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                      _obscured
+                          ? Icons.visibility_off_outlined
+                          : Icons.visibility_outlined,
                       color: Colors.black87,
                     ),
                     onPressed: () => setState(() => _obscured = !_obscured),
@@ -148,18 +160,25 @@ class _AuthTextFieldState extends State<AuthTextField> {
 }
 
 class AuthGradientButton extends StatelessWidget {
-  const AuthGradientButton({required this.label, required this.onTap, super.key});
+  const AuthGradientButton({
+    required this.label,
+    required this.onTap,
+    super.key,
+  });
 
   final String label;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final width = size.width;
+    final height = size.height;
     return GestureDetector(
       onTap: onTap,
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.symmetric(vertical: 19),
+        padding: EdgeInsets.symmetric(vertical: height * 0.021),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
             begin: Alignment.topCenter,
@@ -168,13 +187,21 @@ class AuthGradientButton extends StatelessWidget {
           ),
           borderRadius: BorderRadius.circular(16),
           boxShadow: const [
-            BoxShadow(color: Color(0xFF9BD65A), blurRadius: 14, offset: Offset(0, 5)),
+            BoxShadow(
+              color: Color(0xFF9BD65A),
+              blurRadius: 14,
+              offset: Offset(0, 5),
+            ),
           ],
         ),
         child: Text(
           label,
           textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: Colors.white),
+          style: TextStyle(
+            fontSize: (width * 0.046).clamp(16.0, 21.0),
+            fontWeight: FontWeight.w700,
+            color: Colors.white,
+          ),
         ),
       ),
     );
@@ -228,9 +255,9 @@ class SocialButtons extends StatelessWidget {
   const SocialButtons({super.key});
 
   void _comingSoon(BuildContext context, String provider) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('$provider sign in coming soon!')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text('$provider sign in coming soon!')));
   }
 
   @override
@@ -241,7 +268,11 @@ class SocialButtons extends StatelessWidget {
         _SocialButton(
           child: const Text(
             'G',
-            style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: Color(0xFF4285F4)),
+            style: TextStyle(
+              fontSize: 26,
+              fontWeight: FontWeight.w900,
+              color: Color(0xFF4285F4),
+            ),
           ),
           onTap: () => _comingSoon(context, 'Google'),
         ),
@@ -263,11 +294,14 @@ class _SocialButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final width = size.width;
+    final height = size.height;
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 84,
-        height: 56,
+        width: (width * 0.205).clamp(70.0, 96.0),
+        height: (height * 0.064).clamp(48.0, 64.0),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(14),

@@ -31,6 +31,9 @@ class OptionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final width = size.width;
+    final height = size.height;
     final borderColor = switch (state) {
       OptionState.correct => AppColors.green,
       OptionState.wrong => Colors.redAccent,
@@ -47,7 +50,7 @@ class OptionCard extends StatelessWidget {
           curve: Curves.elasticOut,
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 250),
-            height: 196,
+            height: (height * 0.22).clamp(164.0, 216.0),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(28),
@@ -70,7 +73,12 @@ class OptionCard extends StatelessWidget {
               clipBehavior: Clip.none,
               children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 14, 12, 14),
+                  padding: EdgeInsets.fromLTRB(
+                    width * 0.03,
+                    height * 0.016,
+                    width * 0.03,
+                    height * 0.016,
+                  ),
                   child: Column(
                     children: [
                       Expanded(
@@ -78,7 +86,7 @@ class OptionCard extends StatelessWidget {
                           child: option.imageAsset != null
                               ? Image.asset(
                                   option.imageAsset!,
-                                  height: 104,
+                                  height: (height * 0.12).clamp(84.0, 118.0),
                                   fit: BoxFit.contain,
                                 )
                               : Text(

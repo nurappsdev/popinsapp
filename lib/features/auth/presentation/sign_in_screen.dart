@@ -45,21 +45,26 @@ class _SignInScreenState extends State<SignInScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final width = size.width;
+    final height = size.height;
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 28),
+          padding: EdgeInsets.symmetric(
+            horizontal: (width * 0.07).clamp(20.0, 36.0),
+          ),
           child: Form(
             key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const SizedBox(height: 14),
+                SizedBox(height: height * 0.016),
                 const AuthBackButton(),
-                const SizedBox(height: 22),
+                SizedBox(height: height * 0.025),
                 const AuthHeader(title: 'Sign in'),
-                const SizedBox(height: 30),
+                SizedBox(height: height * 0.034),
                 AuthTextField(
                   label: 'Email',
                   controller: _emailController,
@@ -78,10 +83,12 @@ class _SignInScreenState extends State<SignInScreen> {
                   label: 'Password',
                   controller: _confirmController,
                   isPassword: true,
-                  validator: (value) =>
-                      AuthValidator.confirmPassword(value, _passwordController.text),
+                  validator: (value) => AuthValidator.confirmPassword(
+                    value,
+                    _passwordController.text,
+                  ),
                 ),
-                const SizedBox(height: 110),
+                SizedBox(height: height * 0.12),
                 AuthSwitchLink(
                   question: 'New to Popin?',
                   action: 'Create Account',
@@ -94,7 +101,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 ),
                 const SizedBox(height: 20),
                 AuthGradientButton(label: 'Create Account', onTap: _submit),
-                const SizedBox(height: 32),
+                SizedBox(height: height * 0.036),
               ],
             ),
           ),

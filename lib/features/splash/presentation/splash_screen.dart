@@ -39,25 +39,28 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final width = size.width;
+    final height = size.height;
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
         child: Column(
           children: [
             const Spacer(flex: 3),
-            const _PopinLogo(),
-            const SizedBox(height: 28),
-            const Text(
+            _PopinLogo(logoWidth: (width * 0.78).clamp(240.0, 360.0)),
+            SizedBox(height: height * 0.032),
+            Text(
               'Learn, Play & Explore!',
               style: TextStyle(
-                fontSize: 26,
+                fontSize: (width * 0.064).clamp(22.0, 30.0),
                 fontWeight: FontWeight.w900,
                 color: AppColors.darkGreen,
               ),
             ),
-            const SizedBox(height: 12),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 48),
+            SizedBox(height: height * 0.014),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: width * 0.12),
               child: Text(
                 'Discover fun games, exciting stories, and playful challenges.',
                 textAlign: TextAlign.center,
@@ -69,10 +72,10 @@ class _SplashScreenState extends State<SplashScreen> {
               ),
             ),
             const Spacer(flex: 2),
-            const SizedBox(
-              width: 44,
-              height: 44,
-              child: CircularProgressIndicator(
+            SizedBox(
+              width: (width * 0.11).clamp(36.0, 52.0),
+              height: (width * 0.11).clamp(36.0, 52.0),
+              child: const CircularProgressIndicator(
                 strokeWidth: 5,
                 color: AppColors.darkGreen,
                 backgroundColor: Color(0xFFD8F3DC),
@@ -87,7 +90,9 @@ class _SplashScreenState extends State<SplashScreen> {
 }
 
 class _PopinLogo extends StatelessWidget {
-  const _PopinLogo();
+  const _PopinLogo({required this.logoWidth});
+
+  final double logoWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -95,7 +100,7 @@ class _PopinLogo extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 32),
       child: Image.asset(
         'assets/images/popin_logo.png',
-        width: 320,
+        width: logoWidth,
         fit: BoxFit.contain,
       ),
     );
