@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/services/tts_service.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../find_the_friend/presentation/find_the_friend_screen.dart';
 import '../data/letter_data.dart';
 import '../domain/letter_item.dart';
 import 'widgets/glossy_letter.dart';
@@ -94,6 +95,30 @@ class _TapTheSoundScreenState extends State<TapTheSoundScreen> {
         ),
         actionsAlignment: MainAxisAlignment.center,
         actions: [
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFFF2933B),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(30),
+              ),
+            ),
+            onPressed: () {
+              Navigator.of(context).pop();
+              Navigator.of(this.context).pushReplacement(
+                MaterialPageRoute(
+                  builder: (_) =>
+                      FindTheFriendScreen(ttsService: widget.ttsService),
+                ),
+              );
+            },
+            child: const Text(
+              'Find the Friend →',
+              style: TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.green,
