@@ -1,36 +1,21 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/services/tts_service.dart';
-import '../../find_the_friend/presentation/find_the_friend_screen.dart';
-import '../../tap_the_sound/presentation/tap_the_sound_screen.dart';
+import '../../logic_math_speech/data/logic_games_data.dart';
+import '../../logic_math_speech/presentation/logic_math_speech_screen.dart';
+import '../../logic_math_speech/presentation/widgets/logic_game_card.dart';
 
 /// Popin home screen, built from the Figma sample (node 47-1348):
 /// Leo's Play header, welcome + streak, age selector, Logic Math & Speech
 /// game cards, Books, Bed Time Stories and Treasure Map & Quests.
 ///
-/// The two Logic, Math & Speech cards open the games:
-/// YOYO (Phonics and Literacy) -> Tap the Sound,
-/// ZIPPY -> Find the Friend.
+/// Logic, Math & Speech is a horizontal row slider on Home;
+/// "See all" opens the full Logic, Math & Speech screen.
+/// YOYO card -> Tap the Sound, ZIPPY card -> Find the Friend.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({required this.ttsService, super.key});
 
   final TtsService ttsService;
-
-  void _openTapTheSound(BuildContext context) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => TapTheSoundScreen(ttsService: ttsService),
-      ),
-    );
-  }
-
-  void _openFindTheFriend(BuildContext context) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => FindTheFriendScreen(ttsService: ttsService),
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +24,6 @@ class HomeScreen extends StatelessWidget {
     final height = size.height;
     final horizontalPadding = (width * 0.04).clamp(14.0, 28.0);
     final sectionGap = (height * 0.024).clamp(16.0, 28.0);
-    final gameImageHeight = (height * 0.105).clamp(78.0, 112.0);
     final bookCoverHeight = (height * 0.13).clamp(96.0, 140.0);
     return Scaffold(
       backgroundColor: Colors.white,
@@ -60,43 +44,34 @@ class HomeScreen extends StatelessWidget {
               const SizedBox(height: 12),
               const _AgeRow(),
               SizedBox(height: sectionGap),
-              const _SectionTitle(title: 'Logic, Math & Speech'),
+              _SectionTitle(
+                title: 'Logic, Math & Speech',
+                onSeeAll: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) =>
+                        LogicMathSpeechScreen(ttsService: ttsService),
+                  ),
+                ),
+              ),
               const SizedBox(height: 10),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: _GameCard(
-                      tag: 'Math',
-                      level: 'Lv 8',
-                      imageAsset: 'assets/images/home_zippy.png',
-                      fallbackAsset: 'assets/images/robot.png',
-                      name: 'ZIPPY',
-                      subtitle: 'Mathematics and Numeracy',
-                      borderColor: const Color(0xFF37B6E8),
-                      tagColor: const Color(0xFF37B6E8),
-                      playColor: const Color(0xFF37B6E8),
-                      imageHeight: gameImageHeight,
-                      onTap: () => _openFindTheFriend(context),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: _GameCard(
-                      tag: 'Phonics',
-                      level: 'Lv 1',
-                      imageAsset: 'assets/images/home_yoyo.png',
-                      fallbackAsset: 'assets/images/yoyo_dinosaur.png',
-                      name: 'YOYO',
-                      subtitle: 'Phonics and Literacy',
-                      borderColor: const Color(0xFFFF8A2A),
-                      tagColor: const Color(0xFFFF8A2A),
-                      playColor: const Color(0xFFFF8A2A),
-                      imageHeight: gameImageHeight,
-                      onTap: () => _openTapTheSound(context),
-                    ),
-                  ),
-                ],
+              // Horizontal row slider: swipe sideways for more cards.
+              SizedBox(
+                height: (height * 0.35).clamp(275.0, 335.0),
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: logicGames.length,
+                  separatorBuilder: (_, _) => SizedBox(width: width * 0.035),
+                  itemBuilder: (context, index) {
+                    final game = logicGames[index];
+                    return SizedBox(
+                      width: (width * 0.46).clamp(168.0, 215.0),
+                      child: LogicGameCard(
+                        game: game,
+                        onTap: () => openLogicGame(context, game, ttsService),
+                      ),
+                    );
+                  },
+                ),
               ),
               SizedBox(height: sectionGap),
               const _SectionTitle(title: 'Books'),
@@ -383,9 +358,10 @@ class _DropdownChip extends StatelessWidget {
 }
 
 class _SectionTitle extends StatelessWidget {
-  const _SectionTitle({required this.title});
+  const _SectionTitle({required this.title, this.onSeeAll});
 
   final String title;
+  final VoidCallback? onSeeAll;
 
   @override
   Widget build(BuildContext context) {
@@ -406,140 +382,18 @@ class _SectionTitle extends StatelessWidget {
             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
           ),
         ),
-        const Text(
-          'See all',
-          style: TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.w700,
-            color: Colors.black54,
+        GestureDetector(
+          onTap: onSeeAll,
+          child: const Text(
+            'See all',
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: Colors.black54,
+            ),
           ),
         ),
       ],
-    );
-  }
-}
-
-class _GameCard extends StatelessWidget {
-  const _GameCard({
-    required this.tag,
-    required this.level,
-    required this.imageAsset,
-    required this.fallbackAsset,
-    required this.name,
-    required this.subtitle,
-    required this.borderColor,
-    required this.tagColor,
-    required this.playColor,
-    required this.imageHeight,
-    required this.onTap,
-  });
-
-  final String tag;
-  final String level;
-  final String imageAsset;
-  final String fallbackAsset;
-  final String name;
-  final String subtitle;
-  final Color borderColor;
-  final Color tagColor;
-  final Color playColor;
-  final double imageHeight;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: borderColor, width: 2),
-          boxShadow: [
-            BoxShadow(
-              color: borderColor.withValues(alpha: 0.25),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                _Pill(text: tag, color: tagColor),
-                const Spacer(),
-                Text(
-                  level,
-                  style: const TextStyle(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.black45,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Center(
-              child: Image.asset(
-                imageAsset,
-                height: imageHeight,
-                fit: BoxFit.contain,
-                errorBuilder: (_, _, _) => Image.asset(
-                  fallbackAsset,
-                  height: imageHeight,
-                  fit: BoxFit.contain,
-                ),
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              name,
-              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900),
-            ),
-            const SizedBox(height: 2),
-            Text(
-              subtitle,
-              style: const TextStyle(fontSize: 12.5, color: Colors.black54),
-            ),
-            const SizedBox(height: 10),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 9),
-              decoration: BoxDecoration(
-                color: playColor,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: const Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.play_arrow, size: 17, color: Colors.white),
-                  SizedBox(width: 4),
-                  Text(
-                    'Play',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
-                  SizedBox(width: 6),
-                  Icon(Icons.star, size: 14, color: Color(0xFFFFE082)),
-                  Text(
-                    '+49',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

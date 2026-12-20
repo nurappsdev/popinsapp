@@ -1,0 +1,73 @@
+import 'package:flutter/material.dart';
+
+import '../domain/logic_game.dart';
+
+/// Logic, Math & Speech cards, in the sample order.
+const logicGames = <LogicGame>[
+  LogicGame(
+    name: 'ZIPPY',
+    tag: 'Math',
+    level: 'Lv. 9',
+    subtitle: 'Mathematics and Numeracy',
+    imageAsset: 'assets/images/home_zippy.png',
+    fallbackAsset: 'assets/images/robot.png',
+    color: Color(0xFF37B6E8),
+    points: 49,
+    stars: 3,
+  ),
+  LogicGame(
+    name: 'YOYO',
+    tag: 'Phonics',
+    level: 'Lv. 1',
+    subtitle: 'Phonics and Literacy',
+    imageAsset: 'assets/images/home_yoyo.png',
+    fallbackAsset: 'assets/images/yoyo_dinosaur.png',
+    color: Color(0xFFFF8A2A),
+    points: 49,
+    stars: 3,
+  ),
+  LogicGame(
+    name: 'Gillie',
+    tag: 'Outdoor',
+    level: 'Lv. 3',
+    subtitle: 'Nature and Outdoor Learning',
+    imageAsset: 'assets/images/logic_gillie.png',
+    fallbackAsset: 'assets/images/kangaroo.png',
+    color: Color(0xFF2EAB3B),
+    points: 49,
+    stars: 2,
+  ),
+  LogicGame(
+    name: 'Mr. Jangles',
+    tag: 'Feelings',
+    level: 'Lv. 3',
+    subtitle: 'Social and Emotional Learning',
+    imageAsset: 'assets/images/logic_mr_jangles.png',
+    fallbackAsset: 'assets/images/find_cat.png',
+    color: Color(0xFF8E24AA),
+    points: 49,
+    stars: 2,
+  ),
+  LogicGame(
+    name: 'The Popins',
+    tag: 'Rhythm',
+    level: 'Lv. 3',
+    subtitle: 'Music, Listening, and Manners',
+    imageAsset: 'assets/images/logic_popins.png',
+    fallbackAsset: 'assets/images/popin_logo.png',
+    color: Color(0xFFE53935),
+    points: 49,
+    stars: 3,
+  ),
+  LogicGame(
+    name: 'SkipinRoo',
+    tag: 'Move!',
+    level: 'Lv. 3',
+    subtitle: 'Physical Development and Movement',
+    imageAsset: 'assets/images/logic_skipinroo.png',
+    fallbackAsset: 'assets/images/kangaroo.png',
+    color: Color(0xFFFF7043),
+    points: 49,
+    stars: 3,
+  ),
+];
