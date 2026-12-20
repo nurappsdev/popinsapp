@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
 class LetterOption {
-  const LetterOption({required this.name, required this.emoji});
+  const LetterOption({required this.name, required this.emoji, this.imageAsset});
 
   final String name;
   final String emoji;
+  final String? imageAsset;
 }
 
 class LetterItem {
