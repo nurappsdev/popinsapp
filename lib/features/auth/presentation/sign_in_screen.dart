@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/services/tts_service.dart';
-import '../../setup_profile/presentation/setup_profile_screen.dart';
+import '../../home/presentation/home_screen.dart';
 import '../domain/auth_validator.dart';
 import 'create_account_screen.dart';
 import 'widgets/auth_widgets.dart';
@@ -38,7 +38,7 @@ class _SignInScreenState extends State<SignInScreen> {
     }
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
-        builder: (_) => SetupProfileScreen(ttsService: widget.ttsService),
+        builder: (_) => HomeScreen(ttsService: widget.ttsService),
       ),
     );
   }

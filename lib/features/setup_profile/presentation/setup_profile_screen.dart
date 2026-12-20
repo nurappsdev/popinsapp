@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/services/tts_service.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../tap_the_sound/presentation/tap_the_sound_screen.dart';
+import '../../home/presentation/home_screen.dart';
 import '../data/setup_profile_data.dart';
 import '../domain/setup_step.dart';
 
@@ -42,7 +42,7 @@ class _SetupProfileScreenState extends State<SetupProfileScreen> {
     if (_isLast) {
       Navigator.of(context).pushReplacement(
         MaterialPageRoute<void>(
-          builder: (_) => TapTheSoundScreen(ttsService: widget.ttsService),
+          builder: (_) => HomeScreen(ttsService: widget.ttsService),
         ),
       );
     } else {
