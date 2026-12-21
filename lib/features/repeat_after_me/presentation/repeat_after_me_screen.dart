@@ -351,13 +351,22 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
         height: d,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: const Color(0xFFB9E7BC).withValues(alpha: 0.55),
+          color: Colors.white,
+          border: Border.all(color: const Color(0xFFB9E7BC), width: 2),
+          boxShadow: [
+            BoxShadow(
+              color: _green.withValues(alpha: 0.35),
+              blurRadius: 18,
+              spreadRadius: 2,
+            ),
+          ],
         ),
         child: Container(
           margin: const EdgeInsets.all(13),
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: Color(0xFFD8F3DA),
+            color: const Color(0xFFEFF9F0),
+            border: Border.all(color: const Color(0xFF9BD8A2), width: 1.6),
           ),
           child: Container(
             margin: const EdgeInsets.all(11),
@@ -512,9 +521,9 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
     );
   }
 
-  Widget _bubble(String text, double width) {
+  Widget _bubble(String text, double width, {bool speechTail = false}) {
     return CustomPaint(
-      painter: _CloudBubblePainter(),
+      painter: _CloudBubblePainter(speechTail: speechTail),
       child: Container(
         padding: EdgeInsets.symmetric(
           horizontal: width * 0.1,
@@ -720,11 +729,11 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
           ),
         ),
         Positioned(
-          left: width * 0.08,
-          bottom: height * 0.24,
+          left: width * 0.1,
+          bottom: height * 0.27,
           child: Image.asset(
             'assets/images/repeat_listening_cat.png',
-            width: width * 0.56,
+            width: width * 0.6,
             errorBuilder: (_, _, _) => const SizedBox.shrink(),
           ),
         ),
@@ -734,27 +743,37 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
             child: Column(
               children: [
                 Align(alignment: Alignment.centerLeft, child: _backButton()),
-                SizedBox(height: height * 0.05),
-                _bubble('Hey ........ !\nI am listening', width),
+                SizedBox(height: height * 0.035),
+                Padding(
+                  padding: EdgeInsets.only(left: width * 0.04),
+                  child: _bubble(
+                    'Hey ........ !\nI am listening',
+                    width * 1.12,
+                    speechTail: true,
+                  ),
+                ),
                 const Spacer(),
-                Container(
-                  width: double.infinity,
-                  padding: EdgeInsets.only(
-                    top: height * 0.035,
-                    bottom: height * 0.05,
-                  ),
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.vertical(
-                      top: Radius.elliptical(220, 90),
+                Transform.translate(
+                  offset: Offset(0, height * 0.02),
+                  child: Container(
+                    width: width * 1.25,
+                    padding: EdgeInsets.only(
+                      top: height * 0.055,
+                      bottom: height * 0.055,
                     ),
-                  ),
-                  child: Column(
-                    children: [
-                      _listeningMic(width),
-                      SizedBox(height: height * 0.015),
-                      _voiceBars(width),
-                    ],
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.vertical(
+                        top: Radius.elliptical(320, 150),
+                      ),
+                    ),
+                    child: Column(
+                      children: [
+                        _listeningMic(width),
+                        SizedBox(height: height * 0.015),
+                        _voiceBars(width),
+                      ],
+                    ),
                   ),
                 ),
               ],
@@ -910,6 +929,9 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
 /// a ring of bumps around a rounded body, plus two small tail circles
 /// pointing down-left toward the cat.
 class _CloudBubblePainter extends CustomPainter {
+  const _CloudBubblePainter({this.speechTail = false});
+
+  final bool speechTail;
   @override
   void paint(Canvas canvas, Size size) {
     final w = size.width;
@@ -940,12 +962,22 @@ class _CloudBubblePainter extends CustomPainter {
       body = Path.combine(PathOperation.union, body, bump);
     }
     canvas.drawPath(body, Paint()..color = Colors.white);
+    if (speechTail) {
+      // Speech tail pointing down toward the cat's raised hand.
+      final tail = Path()
+        ..moveTo(w * 0.68, h * 0.82)
+        ..lineTo(w * 0.86, h * 1.22)
+        ..lineTo(w * 0.88, h * 0.78)
+        ..close();
+      body = Path.combine(PathOperation.union, body, tail);
+      canvas.drawPath(body, Paint()..color = Colors.white);
+    }
     canvas.drawPath(
       body,
       Paint()
-        ..color = const Color(0xFF0B8A2A)
+        ..color = const Color(0xFF0B7A24)
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 3.4,
+        ..strokeWidth = speechTail ? 5 : 3.4,
     );
     // Tail circles toward the cat's hand.
     for (final (x, y, r) in [(0.16, 1.04, 0.042), (0.07, 1.14, 0.026)]) {
