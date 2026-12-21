@@ -743,7 +743,7 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
             child: Column(
               children: [
                 Align(alignment: Alignment.centerLeft, child: _backButton()),
-                SizedBox(height: height * 0.035),
+                SizedBox(height: height * 0.07),
                 Padding(
                   padding: EdgeInsets.only(left: width * 0.04),
                   child: _bubble(
@@ -756,7 +756,7 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
                 Transform.translate(
                   offset: Offset(0, height * 0.02),
                   child: Container(
-                    width: width * 1.25,
+                    width: width,
                     padding: EdgeInsets.only(
                       top: height * 0.055,
                       bottom: height * 0.055,
