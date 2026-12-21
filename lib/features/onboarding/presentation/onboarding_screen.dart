@@ -52,25 +52,29 @@ class OnboardingScreen extends StatelessWidget {
               const Spacer(),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: width * 0.07),
-                child: _GradientButton(
-                  label: "Let's Get Start",
-                  colors: const [Color(0xFF4CC94F), Color(0xFF1E9E2A)],
-                  onTap: () => Navigator.of(context).pushReplacement(
-                    MaterialPageRoute<void>(
-                      builder: (_) => HomeScreen(ttsService: ttsService),
+                child: Column(
+                  children: [
+                    _GradientButton(
+                      label: "Let's Get Start",
+                      colors: const [Color(0xFF4CC94F), Color(0xFF1E9E2A)],
+                      onTap: () => Navigator.of(context).pushReplacement(
+                        MaterialPageRoute<void>(
+                          builder: (_) => HomeScreen(ttsService: ttsService),
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-                SizedBox(height: height * 0.008),
-                _GradientButton(
-                  label: 'Create Account',
-                  colors: const [Color(0xFFFFB25E), Color(0xFFFF8A2A)],
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) =>
-                          CreateAccountScreen(ttsService: ttsService),
+                    SizedBox(height: height * 0.018),
+                    _GradientButton(
+                      label: 'Create Account',
+                      colors: const [Color(0xFFFFB25E), Color(0xFFFF8A2A)],
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) =>
+                              CreateAccountScreen(ttsService: ttsService),
+                        ),
+                      ),
                     ),
-                  ),
+                  ],
                 ),
               ),
               SizedBox(height: height * 0.045),
