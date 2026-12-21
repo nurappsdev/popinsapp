@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:speech_to_text/speech_recognition_result.dart';
@@ -208,19 +209,19 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
           ),
         ),
         Positioned(
-          top: height * 0.03,
-          left: -width * 0.08,
-          child: _cloud(width * 0.42),
+          top: -height * 0.015,
+          left: -width * 0.12,
+          child: _cloud(width * 0.34),
         ),
         Positioned(
-          top: height * 0.09,
-          right: -width * 0.1,
-          child: _cloud(width * 0.52),
+          top: height * 0.055,
+          right: -width * 0.06,
+          child: _cloud(width * 0.4),
         ),
         Positioned(
           left: -width * 0.35,
           right: -width * 0.35,
-          top: height * 0.44,
+          top: height * 0.465,
           bottom: -height * 0.25,
           child: Container(
             decoration: const BoxDecoration(
@@ -234,11 +235,11 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
           ),
         ),
         Positioned(
-          right: width * 0.02,
-          top: height * 0.27,
+          right: width * 0.015,
+          top: height * 0.335,
           child: Image.asset(
             'assets/images/repeat_house.png',
-            width: width * 0.2,
+            width: width * 0.21,
             errorBuilder: (_, _, _) => const SizedBox.shrink(),
           ),
         ),
@@ -256,7 +257,7 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
       children: [
         Positioned(
           right: width * 0.06,
-          top: height * 0.595,
+          top: height * 0.625,
           child: img('assets/images/repeat_sheep.png', width * 0.13),
         ),
         Positioned(
@@ -267,17 +268,17 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
         Positioned(
           left: width * 0.07,
           bottom: height * 0.075,
-          child: img('assets/images/repeat_flower.png', width * 0.055),
+          child: img('assets/images/repeat_flower.png', width * 0.04),
         ),
         Positioned(
           right: width * 0.08,
           bottom: height * 0.09,
-          child: img('assets/images/repeat_flower.png', width * 0.055),
+          child: img('assets/images/repeat_flower.png', width * 0.04),
         ),
         Positioned(
           left: width * 0.2,
           bottom: height * 0.018,
-          child: img('assets/images/repeat_flower.png', width * 0.045),
+          child: img('assets/images/repeat_flower.png', width * 0.035),
         ),
       ],
     );
@@ -288,7 +289,7 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
       width: w,
       height: w * 0.42,
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.85),
+        color: Colors.white.withValues(alpha: 0.55),
         borderRadius: BorderRadius.circular(w),
       ),
     );
@@ -336,7 +337,7 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
   }
 
   Widget _micButton(double width, {required VoidCallback onTap, double? maxD}) {
-    final d = (width * 0.42).clamp(120.0, maxD ?? 175.0);
+    final d = (width * 0.46).clamp(130.0, maxD ?? 190.0);
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -584,7 +585,7 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
                     const SizedBox(width: 46),
                   ],
                 ),
-                SizedBox(height: (height * 0.16).clamp(36.0, 150.0)),
+                SizedBox(height: (height * 0.115).clamp(30.0, 110.0)),
                 _animalCard(
                   width,
                   maxSize: (height * 0.27).clamp(150.0, 240.0),
@@ -604,7 +605,7 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
                     text: TextSpan(
                       style: TextStyle(
                         fontFamily: 'Fredoka',
-                        fontSize: (width * 0.052).clamp(18.0, 24.0),
+                        fontSize: (width * 0.058).clamp(19.0, 26.0),
                         fontWeight: FontWeight.w700,
                         color: const Color(0xFF0B6E4F),
                       ),
@@ -651,8 +652,8 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Container(
-                              width: 34,
-                              height: 34,
+                              width: 42,
+                              height: 42,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: Colors.white.withValues(alpha: 0.25),
@@ -660,7 +661,7 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
                               child: const Icon(
                                 Icons.play_arrow,
                                 color: Colors.white,
-                                size: 22,
+                                size: 27,
                               ),
                             ),
                             SizedBox(width: width * 0.03),
@@ -689,7 +690,7 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
                 _micButton(
                   width,
                   onTap: _startListening,
-                  maxD: (height * 0.21).clamp(120.0, 175.0),
+                  maxD: (height * 0.24).clamp(130.0, 190.0),
                 ),
                 SizedBox(height: height * 0.045),
               ],
