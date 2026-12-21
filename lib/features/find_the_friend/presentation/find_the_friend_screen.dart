@@ -312,6 +312,7 @@ class _FindTheFriendScreenState extends State<FindTheFriendScreen> {
               const Text(
                 'LISTEN & FIND •',
                 style: TextStyle(
+                  fontFamily: 'Fredoka',
                   color: Color(0xFFC62828),
                   fontSize: 15,
                   fontWeight: FontWeight.w800,
@@ -322,6 +323,7 @@ class _FindTheFriendScreenState extends State<FindTheFriendScreen> {
               RichText(
                 text: TextSpan(
                   style: const TextStyle(
+                    fontFamily: 'Fredoka',
                     color: Color(0xFF102027),
                     fontSize: 27,
                     fontWeight: FontWeight.w900,
@@ -417,28 +419,55 @@ class _FindTheFriendScreenState extends State<FindTheFriendScreen> {
   }
 
   Widget _bigWord(double width) {
+    // Sample style by code: chunky rounded Fredoka text, green fill,
+    // soft green glow around the letters. No word image needed.
+    final fontSize = (width * 0.21).clamp(62.0, 92.0);
+    TextStyle wordStyle(Color color, List<Shadow> shadows) => TextStyle(
+      fontFamily: 'Fredoka',
+      fontSize: fontSize,
+      fontWeight: FontWeight.w700,
+      height: 1,
+      letterSpacing: 1,
+      color: color,
+      shadows: shadows,
+    );
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 350),
       transitionBuilder: (child, animation) => ScaleTransition(
         scale: animation,
         child: FadeTransition(opacity: animation, child: child),
       ),
-      child: Text(
-        _round.word,
+      child: Stack(
         key: ValueKey(_round.word),
-        style: TextStyle(
-          fontSize: (width * 0.185).clamp(54.0, 84.0),
-          fontWeight: FontWeight.w900,
-          letterSpacing: 4,
-          color: _green,
-          shadows: [
-            Shadow(
-              color: _darkGreen.withValues(alpha: 0.45),
-              offset: const Offset(0, 5),
-              blurRadius: 2,
-            ),
-          ],
-        ),
+        alignment: Alignment.center,
+        children: [
+          // Glow layer behind the letters, like the sample.
+          Text(
+            _round.word,
+            style: wordStyle(_green, [
+              Shadow(
+                color: _green.withValues(alpha: 0.65),
+                offset: Offset.zero,
+                blurRadius: 22,
+              ),
+              Shadow(
+                color: const Color(0xFF9BE15D).withValues(alpha: 0.8),
+                offset: const Offset(0, 4),
+                blurRadius: 16,
+              ),
+            ]),
+          ),
+          Text(
+            _round.word,
+            style: wordStyle(_green, [
+              Shadow(
+                color: _darkGreen.withValues(alpha: 0.35),
+                offset: const Offset(0, 3),
+                blurRadius: 2,
+              ),
+            ]),
+          ),
+        ],
       ),
     );
   }
@@ -547,6 +576,7 @@ class _FindTheFriendScreenState extends State<FindTheFriendScreen> {
                 'Say & Spell ${_round.word}!',
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
+                  fontFamily: 'Fredoka',
                   color: Colors.white,
                   fontSize: 23,
                   fontWeight: FontWeight.w800,
