@@ -335,8 +335,8 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
     );
   }
 
-  Widget _micButton(double width, {required VoidCallback onTap}) {
-    final d = (width * 0.42).clamp(140.0, 175.0);
+  Widget _micButton(double width, {required VoidCallback onTap, double? maxD}) {
+    final d = (width * 0.42).clamp(120.0, maxD ?? 175.0);
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -584,7 +584,7 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
                     const SizedBox(width: 46),
                   ],
                 ),
-                SizedBox(height: height * 0.16),
+                SizedBox(height: (height * 0.16).clamp(36.0, 150.0)),
                 _animalCard(
                   width,
                   maxSize: (height * 0.27).clamp(150.0, 240.0),
@@ -686,7 +686,11 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
                   ),
                 ),
                 const Spacer(),
-                _micButton(width, onTap: _startListening),
+                _micButton(
+                  width,
+                  onTap: _startListening,
+                  maxD: (height * 0.21).clamp(120.0, 175.0),
+                ),
                 SizedBox(height: height * 0.045),
               ],
             ),
