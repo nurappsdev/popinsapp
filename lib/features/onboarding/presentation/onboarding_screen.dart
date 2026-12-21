@@ -20,17 +20,18 @@ class OnboardingScreen extends StatelessWidget {
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: (width * 0.06).clamp(18.0, 32.0),
+            horizontal: (width * 0.035).clamp(12.0, 20.0),
           ),
           child: Column(
             children: [
-              SizedBox(height: height * 0.018),
-              _Collage(collageHeight: (height * 0.42).clamp(280.0, 380.0)),
-              SizedBox(height: height * 0.04),
+              SizedBox(height: height * 0.008),
+              _Collage(collageHeight: (height * 0.5).clamp(330.0, 460.0)),
+              SizedBox(height: height * 0.035),
               Text(
                 'Play, Learn, & Grow',
                 style: TextStyle(
-                  fontSize: (width * 0.068).clamp(24.0, 32.0),
+                  fontFamily: 'Fredoka',
+                  fontSize: (width * 0.082).clamp(28.0, 36.0),
                   fontWeight: FontWeight.w900,
                   color: AppColors.darkGreen,
                 ),
@@ -42,33 +43,37 @@ class OnboardingScreen extends StatelessWidget {
                   'Turn every game into a fun learning adventure.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 16,
-                    height: 1.4,
+                    fontSize: 17.5,
+                    height: 1.35,
                     color: Colors.black87,
                   ),
                 ),
               ),
               const Spacer(),
-              _GradientButton(
-                label: "Let's Get Start",
-                colors: const [Color(0xFF4CC94F), Color(0xFF1E9E2A)],
-                onTap: () => Navigator.of(context).pushReplacement(
-                  MaterialPageRoute<void>(
-                    builder: (_) => HomeScreen(ttsService: ttsService),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: width * 0.07),
+                child: _GradientButton(
+                  label: "Let's Get Start",
+                  colors: const [Color(0xFF4CC94F), Color(0xFF1E9E2A)],
+                  onTap: () => Navigator.of(context).pushReplacement(
+                    MaterialPageRoute<void>(
+                      builder: (_) => HomeScreen(ttsService: ttsService),
+                    ),
+                  ),
+                ),
+                SizedBox(height: height * 0.008),
+                _GradientButton(
+                  label: 'Create Account',
+                  colors: const [Color(0xFFFFB25E), Color(0xFFFF8A2A)],
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) =>
+                          CreateAccountScreen(ttsService: ttsService),
+                    ),
                   ),
                 ),
               ),
-              SizedBox(height: height * 0.018),
-              _GradientButton(
-                label: 'Create Account',
-                colors: const [Color(0xFFFFB25E), Color(0xFFFF8A2A)],
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => CreateAccountScreen(ttsService: ttsService),
-                  ),
-                ),
-              ),
-              SizedBox(height: height * 0.036),
+              SizedBox(height: height * 0.045),
             ],
           ),
         ),
@@ -91,6 +96,7 @@ class _Collage extends StatelessWidget {
         children: [
           // left column
           Expanded(
+            flex: 11,
             child: Column(
               children: [
                 Expanded(
@@ -101,16 +107,17 @@ class _Collage extends StatelessWidget {
                         end: Alignment.bottomCenter,
                         colors: [Color(0xFFB9F2B0), Color(0xFF57C84B)],
                       ),
-                      borderRadius: BorderRadius.circular(28),
+                      borderRadius: BorderRadius.circular(36),
                     ),
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.fromLTRB(18, 20, 10, 8),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           'Play &\nLearn!',
                           style: TextStyle(
-                            fontSize: 26,
+                            fontFamily: 'Fredoka',
+                            fontSize: 31,
                             fontWeight: FontWeight.w900,
                             color: Colors.white,
                             height: 1.1,
@@ -120,14 +127,8 @@ class _Collage extends StatelessWidget {
                         Center(
                           child: Image.asset(
                             'assets/images/yoyo_dinosaur.png',
-                            height: 150,
+                            height: 185,
                             fit: BoxFit.contain,
-                          ),
-                        ),
-                        Center(
-                          child: Text(
-                            '🧱 🎲 🧩',
-                            style: TextStyle(fontSize: 22),
                           ),
                         ),
                       ],
@@ -136,27 +137,33 @@ class _Collage extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Container(
+                  width: double.infinity,
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 10,
+                    horizontal: 10,
+                    vertical: 7,
                   ),
                   decoration: BoxDecoration(
                     color: const Color(0xFF146B1C),
                     borderRadius: BorderRadius.circular(30),
                   ),
                   child: const Row(
-                    mainAxisSize: MainAxisSize.min,
+                    mainAxisSize: MainAxisSize.max,
                     children: [
                       CircleAvatar(
-                        radius: 14,
+                        radius: 22,
                         backgroundColor: Color(0xFFFF8A2A),
-                        child: Icon(Icons.star, size: 16, color: Colors.white),
+                        child: Icon(
+                          Icons.sports_esports,
+                          size: 24,
+                          color: Colors.white,
+                        ),
                       ),
                       SizedBox(width: 8),
                       Text(
                         'Games !',
                         style: TextStyle(
-                          fontSize: 18,
+                          fontFamily: 'Fredoka',
+                          fontSize: 23,
                           fontWeight: FontWeight.w900,
                           color: Colors.white,
                         ),
@@ -167,9 +174,10 @@ class _Collage extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: 14),
+          const SizedBox(width: 12),
           // right column
           Expanded(
+            flex: 9,
             child: Column(
               children: [
                 Expanded(
@@ -187,14 +195,15 @@ class _Collage extends StatelessWidget {
                       children: [
                         Image.asset(
                           'assets/images/robot.png',
-                          height: 110,
+                          height: 145,
                           fit: BoxFit.contain,
                         ),
                         Spacer(),
                         Text(
                           'Take Challenge',
                           style: TextStyle(
-                            fontSize: 17,
+                            fontFamily: 'Fredoka',
+                            fontSize: 18,
                             fontWeight: FontWeight.w900,
                             color: Colors.white,
                           ),
@@ -220,7 +229,7 @@ class _Collage extends StatelessWidget {
                     child: Center(
                       child: Image.asset(
                         'assets/images/kangaroo.png',
-                        height: 130,
+                        height: 155,
                         fit: BoxFit.contain,
                       ),
                     ),
