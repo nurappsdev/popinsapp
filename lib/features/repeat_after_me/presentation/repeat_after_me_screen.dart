@@ -167,13 +167,19 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
     final size = MediaQuery.sizeOf(context);
     final width = size.width;
     final height = size.height;
+    final designHeight = height < 560 ? 640.0 : height;
+    final stage = switch (_stage) {
+      _Stage.intro => _intro(width, designHeight),
+      _Stage.word => _wordScreen(width, designHeight),
+      _Stage.listening => _listening(width, designHeight),
+      _Stage.completed => _completed(width, designHeight),
+    };
     return Scaffold(
-      body: switch (_stage) {
-        _Stage.intro => _intro(width, height),
-        _Stage.word => _wordScreen(width, height),
-        _Stage.listening => _listening(width, height),
-        _Stage.completed => _completed(width, height),
-      },
+      body: height < 560
+          ? SingleChildScrollView(
+              child: SizedBox(height: designHeight, child: stage),
+            )
+          : stage,
     );
   }
 

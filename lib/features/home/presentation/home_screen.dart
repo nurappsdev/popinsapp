@@ -175,6 +175,7 @@ class _Header extends StatelessWidget {
               SizedBox(height: 2),
               Text(
                 'Ages 2-4  •  Explorer',
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(fontSize: 12, color: Colors.black54),
               ),
             ],
