@@ -588,7 +588,7 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
                 SizedBox(height: (height * 0.115).clamp(30.0, 110.0)),
                 _animalCard(
                   width,
-                  maxSize: (height * 0.27).clamp(150.0, 240.0),
+                  maxSize: math.min(width * 0.6, height * 0.265),
                 ),
                 SizedBox(height: height * 0.02),
                 AnimatedContainer(
