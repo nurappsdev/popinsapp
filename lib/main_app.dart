@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import 'core/services/tts_service.dart';
@@ -16,6 +18,31 @@ class MainApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       home: SplashScreen(ttsService: ttsService),
+      builder: (context, child) {
+        // Responsive rotate fix: the design is portrait. When the phone
+        // is rotated to landscape, keep the design at a portrait width
+        // in the center (with MediaQuery reporting that width, so every
+        // screen's MediaQuery width/height sizing stays correct)
+        // instead of stretching and overflowing.
+        final size = MediaQuery.sizeOf(context);
+        if (size.width <= size.height) return child!;
+        final contentWidth = math.min(size.width, size.height * 0.58);
+        return ColoredBox(
+          color: const Color(0xFFDFF7E8),
+          child: Center(
+            child: SizedBox(
+              width: contentWidth,
+              height: size.height,
+              child: MediaQuery(
+                data: MediaQuery.of(
+                  context,
+                ).copyWith(size: Size(contentWidth, size.height)),
+                child: child!,
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }
