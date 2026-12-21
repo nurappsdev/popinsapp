@@ -584,7 +584,7 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
                     const SizedBox(width: 46),
                   ],
                 ),
-                SizedBox(height: height * 0.105),
+                SizedBox(height: height * 0.16),
                 _animalCard(
                   width,
                   maxSize: (height * 0.27).clamp(150.0, 240.0),
@@ -648,7 +648,7 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
                           vertical: height * 0.016,
                         ),
                         child: Row(
-                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Container(
                               width: 34,
