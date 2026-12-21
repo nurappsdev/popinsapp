@@ -203,7 +203,7 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Color(0xFF7EC8F7), Color(0xFFCDEFFB), Color(0xFFEAF9EE)],
+              colors: [Color(0xFF5FB8F5), Color(0xFFA8E0FA), Color(0xFFDFF7E8)],
             ),
           ),
         ),
@@ -220,21 +220,25 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
         Positioned(
           left: -width * 0.35,
           right: -width * 0.35,
-          top: height * 0.475,
+          top: height * 0.44,
           bottom: -height * 0.25,
           child: Container(
             decoration: const BoxDecoration(
-              color: _hill,
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0xFF4CC653), Color(0xFF1FA83A)],
+              ),
               shape: BoxShape.circle,
             ),
           ),
         ),
         Positioned(
-          right: width * 0.035,
-          top: height * 0.295,
+          right: width * 0.02,
+          top: height * 0.27,
           child: Image.asset(
             'assets/images/repeat_house.png',
-            width: width * 0.165,
+            width: width * 0.2,
             errorBuilder: (_, _, _) => const SizedBox.shrink(),
           ),
         ),
@@ -294,7 +298,7 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
     final bg = switch (_answer) {
       _Answer.correct => _correctBg,
       _Answer.wrong => _wrongBg,
-      _Answer.none => Colors.white,
+      _Answer.none => Colors.transparent,
     };
     return Transform.rotate(
       angle: tilt,
@@ -302,15 +306,18 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
         duration: const Duration(milliseconds: 350),
         width: maxSize ?? (width * 0.52).clamp(180.0, 240.0),
         height: maxSize ?? (width * 0.52).clamp(180.0, 240.0),
-        padding: const EdgeInsets.all(7),
+        padding: EdgeInsets.zero,
         decoration: BoxDecoration(
           color: bg,
           borderRadius: BorderRadius.circular(34),
           boxShadow: [
             BoxShadow(
-              color: _darkGreen.withValues(alpha: 0.25),
+              color: _answer == _Answer.none
+                  ? _darkGreen.withValues(alpha: 0.25)
+                  : bg,
               offset: const Offset(0, 6),
-              blurRadius: 12,
+              blurRadius: _answer == _Answer.none ? 12 : 26,
+              spreadRadius: _answer == _Answer.none ? 0 : 6,
             ),
           ],
         ),
@@ -329,7 +336,7 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
   }
 
   Widget _micButton(double width, {required VoidCallback onTap}) {
-    final d = (width * 0.34).clamp(118.0, 150.0);
+    final d = (width * 0.42).clamp(140.0, 175.0);
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -593,20 +600,26 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
                     color: pillBg,
                     borderRadius: BorderRadius.circular(999),
                   ),
-                  child: Text(
-                    '${_word.dottedSpelling}  ·  ${_word.phonics}',
-                    style: TextStyle(
-                      fontFamily: 'Fredoka',
-                      fontSize: (width * 0.052).clamp(18.0, 24.0),
-                      fontWeight: FontWeight.w700,
-                      color: const Color(0xFF0B6E4F),
+                  child: RichText(
+                    text: TextSpan(
+                      style: TextStyle(
+                        fontFamily: 'Fredoka',
+                        fontSize: (width * 0.052).clamp(18.0, 24.0),
+                        fontWeight: FontWeight.w700,
+                        color: const Color(0xFF0B6E4F),
+                      ),
+                      children: [
+                        TextSpan(
+                          text: ' ${_word.dottedSpelling} ',
+                          style: TextStyle(
+                            backgroundColor: const Color(0xFFDFF6E2),
+                          ),
+                        ),
+                        TextSpan(text: ' ·  ${_word.phonics}'),
+                      ],
                     ),
                   ),
                 ),
-                if (_answer != _Answer.none) ...[
-                  SizedBox(height: height * 0.012),
-                  _answerBadge(width),
-                ],
                 SizedBox(height: height * 0.018),
                 // Play first: hear the correct spelling.
                 Material(
@@ -680,45 +693,6 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
           ),
         ),
       ],
-    );
-  }
-
-  /// Sign under the word: green check when correct,
-  /// yellow/red cross when the word was not said correctly.
-  Widget _answerBadge(double width) {
-    final correct = _answer == _Answer.correct;
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: width * 0.05, vertical: 7),
-      decoration: BoxDecoration(
-        color: correct ? const Color(0xFFDFF6E2) : const Color(0xFFFFF3C4),
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(
-          color: correct ? _green : const Color(0xFFF2B705),
-          width: 2,
-        ),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            correct ? Icons.check_circle : Icons.cancel,
-            size: 22,
-            color: correct ? _green : const Color(0xFFE53935),
-          ),
-          const SizedBox(width: 7),
-          Text(
-            correct ? 'Great job! Correct!' : 'Try again!',
-            style: TextStyle(
-              fontFamily: 'Fredoka',
-              fontSize: (width * 0.042).clamp(14.0, 18.0),
-              fontWeight: FontWeight.w700,
-              color: correct
-                  ? const Color(0xFF0B6E4F)
-                  : const Color(0xFFB26A00),
-            ),
-          ),
-        ],
-      ),
     );
   }
 
