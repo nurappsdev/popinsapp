@@ -755,24 +755,27 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
                 const Spacer(),
                 Transform.translate(
                   offset: Offset(0, height * 0.02),
-                  child: Container(
-                    width: width,
-                    padding: EdgeInsets.only(
-                      top: height * 0.055,
-                      bottom: height * 0.055,
-                    ),
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.vertical(
-                        top: Radius.elliptical(320, 150),
+                  child: OverflowBox(
+                    maxWidth: width,
+                    child: Container(
+                      width: width,
+                      padding: EdgeInsets.only(
+                        top: height * 0.055,
+                        bottom: height * 0.055,
                       ),
-                    ),
-                    child: Column(
-                      children: [
-                        _listeningMic(width),
-                        SizedBox(height: height * 0.015),
-                        _voiceBars(width),
-                      ],
+                      decoration: const BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.vertical(
+                          top: Radius.elliptical(320, 150),
+                        ),
+                      ),
+                      child: Column(
+                        children: [
+                          _listeningMic(width),
+                          SizedBox(height: height * 0.015),
+                          _voiceBars(width),
+                        ],
+                      ),
                     ),
                   ),
                 ),
