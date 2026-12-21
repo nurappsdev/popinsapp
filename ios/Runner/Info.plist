@@ -45,5 +45,9 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Popin listens to your voice so you can practice saying words.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Popin checks the word you said so it can cheer you on.</string>
 </dict>
 </plist>
