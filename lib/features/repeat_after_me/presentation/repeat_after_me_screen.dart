@@ -439,29 +439,52 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
             child: Column(
               children: [
                 Align(alignment: Alignment.centerLeft, child: _backButton()),
-                SizedBox(height: height * 0.04),
+                SizedBox(height: height * 0.075),
                 Align(
                   alignment: Alignment.centerRight,
                   child: _bubble('Repeat\nAfter Me', width),
                 ),
                 const Spacer(),
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton(
-                    onPressed: () => setState(() => _stage = _Stage.word),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: _green,
-                      padding: EdgeInsets.symmetric(vertical: height * 0.02),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(18),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: width * 0.06),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [Color(0xFF2FBF4F), Color(0xFF0E9F3E)],
+                        ),
+                        borderRadius: BorderRadius.circular(16),
+                        boxShadow: [
+                          BoxShadow(
+                            color: _darkGreen.withValues(alpha: 0.45),
+                            offset: const Offset(0, 5),
+                            blurRadius: 10,
+                          ),
+                        ],
                       ),
-                    ),
-                    child: Text(
-                      "Let's Play",
-                      style: TextStyle(
-                        fontFamily: 'Fredoka',
-                        fontSize: (width * 0.05).clamp(17.0, 22.0),
-                        fontWeight: FontWeight.w600,
+                      child: FilledButton(
+                        onPressed: () => setState(() => _stage = _Stage.word),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: Colors.transparent,
+                          shadowColor: Colors.transparent,
+                          padding: EdgeInsets.symmetric(
+                            vertical: height * 0.02,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                        ),
+                        child: Text(
+                          "Let's Play",
+                          style: TextStyle(
+                            fontFamily: 'Fredoka',
+                            fontSize: (width * 0.05).clamp(17.0, 22.0),
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -476,25 +499,23 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
   }
 
   Widget _bubble(String text, double width) {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: width * 0.07,
-        vertical: width * 0.05,
-      ),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(36),
-        border: Border.all(color: _green, width: 3),
-      ),
-      child: Text(
-        text,
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          fontFamily: 'Fredoka',
-          color: _darkGreen,
-          fontSize: (width * 0.062).clamp(21.0, 28.0),
-          fontWeight: FontWeight.w700,
-          height: 1.15,
+    return CustomPaint(
+      painter: _CloudBubblePainter(),
+      child: Container(
+        padding: EdgeInsets.symmetric(
+          horizontal: width * 0.1,
+          vertical: width * 0.085,
+        ),
+        child: Text(
+          text,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontFamily: 'Fredoka',
+            color: _darkGreen,
+            fontSize: (width * 0.062).clamp(21.0, 28.0),
+            fontWeight: FontWeight.w700,
+            height: 1.15,
+          ),
         ),
       ),
     );
@@ -898,4 +919,66 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
       ),
     );
   }
+}
+
+/// White cloud thought bubble with a green outline, like the sample:
+/// a ring of bumps around a rounded body, plus two small tail circles
+/// pointing down-left toward the cat.
+class _CloudBubblePainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final body = Path();
+    final w = size.width;
+    final h = size.height;
+    // Bumps around the edge.
+    final bumps = <(double, double, double)>[
+      (0.16, 0.34, 0.16),
+      (0.34, 0.16, 0.17),
+      (0.58, 0.12, 0.18),
+      (0.8, 0.2, 0.16),
+      (0.9, 0.42, 0.15),
+      (0.86, 0.68, 0.15),
+      (0.66, 0.84, 0.16),
+      (0.4, 0.86, 0.16),
+      (0.18, 0.72, 0.15),
+      (0.1, 0.52, 0.14),
+    ];
+    for (final (x, y, r) in bumps) {
+      body.addOval(
+        Rect.fromCircle(center: Offset(w * x, h * y), radius: w * r),
+      );
+    }
+    body.addRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(w * 0.08, h * 0.1, w * 0.84, h * 0.8),
+        Radius.circular(w * 0.2),
+      ),
+    );
+    // Tail circles toward the cat.
+    body.addOval(
+      Rect.fromCircle(center: Offset(w * 0.14, h * 1.02), radius: w * 0.045),
+    );
+    body.addOval(
+      Rect.fromCircle(center: Offset(w * 0.05, h * 1.12), radius: w * 0.028),
+    );
+    canvas.drawPath(body, Paint()..color = Colors.white);
+    canvas.drawPath(
+      body,
+      Paint()
+        ..color = const Color(0xFF0B8A2A)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3.2,
+    );
+    // Cover the inner stroke lines where bumps overlap the body.
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(w * 0.14, h * 0.16, w * 0.72, h * 0.68),
+        Radius.circular(w * 0.18),
+      ),
+      Paint()..color = Colors.white,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
