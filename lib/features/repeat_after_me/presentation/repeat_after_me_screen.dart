@@ -192,7 +192,7 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
         Positioned(
           left: -width * 0.35,
           right: -width * 0.35,
-          top: height * 0.47,
+          top: height * 0.475,
           bottom: -height * 0.25,
           child: Container(
             decoration: const BoxDecoration(
@@ -202,13 +202,50 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
           ),
         ),
         Positioned(
-          right: width * 0.04,
-          top: height * 0.36,
+          right: width * 0.035,
+          top: height * 0.295,
           child: Image.asset(
             'assets/images/repeat_house.png',
-            width: width * 0.19,
+            width: width * 0.165,
             errorBuilder: (_, _, _) => const SizedBox.shrink(),
           ),
+        ),
+      ],
+    );
+  }
+
+  Widget _hillDecor(double width, double height) {
+    Widget img(String asset, double w) => Image.asset(
+      asset,
+      width: w,
+      errorBuilder: (_, _, _) => const SizedBox.shrink(),
+    );
+    return Stack(
+      children: [
+        Positioned(
+          right: width * 0.06,
+          top: height * 0.595,
+          child: img('assets/images/repeat_sheep.png', width * 0.13),
+        ),
+        Positioned(
+          left: -width * 0.035,
+          top: height * 0.505,
+          child: img('assets/images/repeat_sheep_black.png', width * 0.11),
+        ),
+        Positioned(
+          left: width * 0.07,
+          bottom: height * 0.075,
+          child: img('assets/images/repeat_flower.png', width * 0.055),
+        ),
+        Positioned(
+          right: width * 0.08,
+          bottom: height * 0.09,
+          child: img('assets/images/repeat_flower.png', width * 0.055),
+        ),
+        Positioned(
+          left: width * 0.2,
+          bottom: height * 0.018,
+          child: img('assets/images/repeat_flower.png', width * 0.045),
         ),
       ],
     );
@@ -272,34 +309,37 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
         height: d,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: Colors.white.withValues(alpha: 0.35),
-          border: Border.all(
-            color: Colors.white.withValues(alpha: 0.7),
-            width: 10,
-          ),
+          color: const Color(0xFFB9E7BC).withValues(alpha: 0.55),
         ),
         child: Container(
-          margin: const EdgeInsets.all(10),
+          margin: const EdgeInsets.all(13),
           decoration: const BoxDecoration(
             shape: BoxShape.circle,
-            color: _green,
+            color: Color(0xFFD8F3DA),
           ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(Icons.mic, color: Colors.white, size: 38),
-              const SizedBox(height: 4),
-              Text(
-                'TAP TO SAY',
-                style: TextStyle(
-                  fontFamily: 'Fredoka',
-                  color: Colors.white,
-                  fontSize: (width * 0.032).clamp(11.0, 14.0),
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.8,
+          child: Container(
+            margin: const EdgeInsets.all(11),
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              color: _green,
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(Icons.mic, color: Colors.white, size: 38),
+                const SizedBox(height: 4),
+                Text(
+                  'TAP TO SAY',
+                  style: TextStyle(
+                    fontFamily: 'Fredoka',
+                    color: Colors.white,
+                    fontSize: (width * 0.032).clamp(11.0, 14.0),
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 0.8,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -405,6 +445,7 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
     return Stack(
       children: [
         Positioned.fill(child: _hillBackground(width, height)),
+        Positioned.fill(child: _hillDecor(width, height)),
         SafeArea(
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: width * 0.05),
@@ -423,22 +464,33 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(999),
                       ),
-                      child: Text(
-                        '⭐ WORD ${_index + 1} OF ${repeatAfterMeWords.length}',
-                        style: TextStyle(
-                          fontFamily: 'Fredoka',
-                          fontSize: (width * 0.034).clamp(12.0, 15.0),
-                          fontWeight: FontWeight.w600,
-                          color: const Color(0xFF8A6D00),
-                          letterSpacing: 0.6,
-                        ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.star,
+                            size: 15,
+                            color: Color(0xFFFFB300),
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            'WORD ${_index + 1} OF ${repeatAfterMeWords.length}',
+                            style: TextStyle(
+                              fontFamily: 'Fredoka',
+                              fontSize: (width * 0.034).clamp(12.0, 15.0),
+                              fontWeight: FontWeight.w700,
+                              color: const Color(0xFF0B6E4F),
+                              letterSpacing: 0.6,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                     const Spacer(),
                     const SizedBox(width: 46),
                   ],
                 ),
-                SizedBox(height: height * 0.045),
+                SizedBox(height: height * 0.055),
                 _animalCard(
                   width,
                   maxSize: (height * 0.27).clamp(150.0, 240.0),
@@ -460,56 +512,71 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
                       fontFamily: 'Fredoka',
                       fontSize: (width * 0.052).clamp(18.0, 24.0),
                       fontWeight: FontWeight.w700,
-                      color: const Color(0xFF102027),
+                      color: const Color(0xFF0B6E4F),
                     ),
                   ),
                 ),
-                SizedBox(height: height * 0.02),
+                SizedBox(height: height * 0.018),
                 // Play first: hear the correct spelling.
                 Material(
-                  color: _darkGreen,
+                  color: Colors.transparent,
                   borderRadius: BorderRadius.circular(999),
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(999),
-                    onTap: _playSpelling,
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: width * 0.05,
-                        vertical: height * 0.016,
+                  child: Ink(
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFF0E9F3E), Color(0xFF2FBF4F)],
                       ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: 34,
-                            height: 34,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: Colors.white.withValues(alpha: 0.25),
+                      borderRadius: BorderRadius.circular(999),
+                      boxShadow: [
+                        BoxShadow(
+                          color: _darkGreen.withValues(alpha: 0.4),
+                          offset: const Offset(0, 5),
+                          blurRadius: 10,
+                        ),
+                      ],
+                    ),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(999),
+                      onTap: _playSpelling,
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: width * 0.05,
+                          vertical: height * 0.016,
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              width: 34,
+                              height: 34,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Colors.white.withValues(alpha: 0.25),
+                              ),
+                              child: const Icon(
+                                Icons.play_arrow,
+                                color: Colors.white,
+                                size: 22,
+                              ),
                             ),
-                            child: const Icon(
-                              Icons.play_arrow,
+                            SizedBox(width: width * 0.03),
+                            Text(
+                              'Say & Practice ${_word.word}!',
+                              style: TextStyle(
+                                fontFamily: 'Fredoka',
+                                color: Colors.white,
+                                fontSize: (width * 0.048).clamp(16.0, 21.0),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            SizedBox(width: width * 0.03),
+                            const Icon(
+                              Icons.arrow_forward,
                               color: Colors.white,
                               size: 22,
                             ),
-                          ),
-                          SizedBox(width: width * 0.03),
-                          Text(
-                            'Say & Practice ${_word.word}!',
-                            style: TextStyle(
-                              fontFamily: 'Fredoka',
-                              color: Colors.white,
-                              fontSize: (width * 0.048).clamp(16.0, 21.0),
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          SizedBox(width: width * 0.03),
-                          const Icon(
-                            Icons.arrow_forward,
-                            color: Colors.white,
-                            size: 22,
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ),
