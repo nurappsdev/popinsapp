@@ -462,6 +462,287 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
             child: Column(
               children: [
                 Align(alignment: Alignment.centerLeft, child: _backButton()),
+                SizedBox(height: height * 0.115),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: _bubble('Repeat\nAfter Me', width),
+                ),
+                const Spacer(),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: width * 0.06),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [Color(0xFF3ED65F), Color(0xFF12B03E)],
+                        ),
+                        borderRadius: BorderRadius.circular(16),
+                        boxShadow: [
+                          BoxShadow(
+                            color: _darkGreen.withValues(alpha: 0.45),
+                            offset: const Offset(0, 5),
+                            blurRadius: 10,
+                          ),
+                        ],
+                      ),
+                      child: FilledButton(
+                        onPressed: () => setState(() => _stage = _Stage.word),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: Colors.transparent,
+                          shadowColor: Colors.transparent,
+                          padding: EdgeInsets.symmetric(
+                            vertical: height * 0.02,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                        ),
+                        child: Text(
+                          "Let's Play",
+                          style: TextStyle(
+                            fontFamily: 'Fredoka',
+                            fontSize: (width * 0.05).clamp(17.0, 22.0),
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(height: height * 0.03),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _bubble(String text, double width, {bool speechTail = false}) {
+    return CustomPaint(
+      painter: _CloudBubblePainter(speechTail: speechTail),
+      child: Container(
+        padding: EdgeInsets.symmetric(
+          horizontal: width * 0.1,
+          vertical: width * 0.085,
+        ),
+        child: Text(
+          text,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontFamily: 'Fredoka',
+            color: _darkGreen,
+            fontSize: (width * 0.062).clamp(21.0, 28.0),
+            fontWeight: FontWeight.w700,
+            height: 1.15,
+          ),
+        ),
+      ),
+    );
+  }
+
+  // ---------- word ----------
+
+  Widget _wordScreen(double width, double height) {
+    final pillBg = switch (_answer) {
+      _Answer.correct => _correctBg,
+      _Answer.wrong => _wrongBg,
+      _Answer.none => Colors.white,
+    };
+    return Stack(
+      children: [
+        Positioned.fill(child: _hillBackground(width, height)),
+        Positioned.fill(child: _hillDecor(width, height)),
+        SafeArea(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    _backButton(),
+                    const Spacer(),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 7,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.star,
+                            size: 15,
+                            color: Color(0xFFFFB300),
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            'WORD ${_index + 1} OF ${repeatAfterMeWords.length}',
+                            style: TextStyle(
+                              fontFamily: 'Fredoka',
+                              fontSize: (width * 0.034).clamp(12.0, 15.0),
+                              fontWeight: FontWeight.w700,
+                              color: const Color(0xFF0B6E4F),
+                              letterSpacing: 0.6,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Spacer(),
+                    const SizedBox(width: 46),
+                  ],
+                ),
+                SizedBox(height: (height * 0.115).clamp(30.0, 110.0)),
+                _animalCard(
+                  width,
+                  maxSize: math.min(width * 0.6, height * 0.265),
+                ),
+                SizedBox(height: height * 0.02),
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 350),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: width * 0.07,
+                    vertical: height * 0.014,
+                  ),
+                  decoration: BoxDecoration(
+                    color: pillBg,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: RichText(
+                    text: TextSpan(
+                      style: TextStyle(
+                        fontFamily: 'Fredoka',
+                        fontSize: (width * 0.058).clamp(19.0, 26.0),
+                        fontWeight: FontWeight.w700,
+                        color: const Color(0xFF0B6E4F),
+                      ),
+                      children: [
+                        TextSpan(
+                          text: ' ${_word.dottedSpelling} ',
+                          style: TextStyle(
+                            backgroundColor: const Color(0xFFDFF6E2),
+                          ),
+                        ),
+                        TextSpan(text: ' ·  ${_word.phonics}'),
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(height: height * 0.018),
+                // Play first: hear the correct spelling.
+                Material(
+                  color: Colors.transparent,
+                  borderRadius: BorderRadius.circular(999),
+                  child: Ink(
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFF0E9F3E), Color(0xFF2FBF4F)],
+                      ),
+                      borderRadius: BorderRadius.circular(999),
+                      boxShadow: [
+                        BoxShadow(
+                          color: _darkGreen.withValues(alpha: 0.4),
+                          offset: const Offset(0, 5),
+                          blurRadius: 10,
+                        ),
+                      ],
+                    ),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(999),
+                      onTap: _playSpelling,
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: width * 0.05,
+                          vertical: height * 0.016,
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              width: 42,
+                              height: 42,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Colors.white.withValues(alpha: 0.25),
+                              ),
+                              child: const Icon(
+                                Icons.play_arrow,
+                                color: Colors.white,
+                                size: 27,
+                              ),
+                            ),
+                            SizedBox(width: width * 0.03),
+                            Text(
+                              'Say & Practice ${_word.word}!',
+                              style: TextStyle(
+                                fontFamily: 'Fredoka',
+                                color: Colors.white,
+                                fontSize: (width * 0.048).clamp(16.0, 21.0),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            SizedBox(width: width * 0.03),
+                            const Icon(
+                              Icons.arrow_forward,
+                              color: Colors.white,
+                              size: 22,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                const Spacer(),
+                _micButton(
+                  width,
+                  onTap: _startListening,
+                  maxD: (height * 0.24).clamp(130.0, 190.0),
+                ),
+                SizedBox(height: height * 0.045),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  // ---------- listening ----------
+
+  Widget _listening(double width, double height) {
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: Image.asset(
+            'assets/images/repeat_listening_bg.jpg',
+            fit: BoxFit.cover,
+            errorBuilder: (_, _, _) => _hillBackground(width, height),
+          ),
+        ),
+        Positioned(
+          left: width * 0.1,
+          bottom: height * 0.27,
+          child: Image.asset(
+            'assets/images/repeat_listening_cat.png',
+            width: width * 0.6,
+            errorBuilder: (_, _, _) => const SizedBox.shrink(),
+          ),
+        ),
+        SafeArea(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+            child: Column(
+              children: [
+                Align(alignment: Alignment.centerLeft, child: _backButton()),
                 SizedBox(height: height * 0.07),
                 Padding(
                   padding: EdgeInsets.only(left: width * 0.04),
