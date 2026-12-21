@@ -439,7 +439,7 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
             child: Column(
               children: [
                 Align(alignment: Alignment.centerLeft, child: _backButton()),
-                SizedBox(height: height * 0.075),
+                SizedBox(height: height * 0.115),
                 Align(
                   alignment: Alignment.centerRight,
                   child: _bubble('Repeat\nAfter Me', width),
@@ -454,7 +454,7 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
                         gradient: const LinearGradient(
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
-                          colors: [Color(0xFF2FBF4F), Color(0xFF0E9F3E)],
+                          colors: [Color(0xFF3ED65F), Color(0xFF12B03E)],
                         ),
                         borderRadius: BorderRadius.circular(16),
                         boxShadow: [
@@ -927,56 +927,54 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
 class _CloudBubblePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final body = Path();
     final w = size.width;
     final h = size.height;
-    // Bumps around the edge.
+    // Union of bumps + body so only the outer cloud outline is drawn.
+    var body = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(w * 0.1, h * 0.12, w * 0.8, h * 0.76),
+          Radius.circular(w * 0.2),
+        ),
+      );
     final bumps = <(double, double, double)>[
-      (0.16, 0.34, 0.16),
-      (0.34, 0.16, 0.17),
-      (0.58, 0.12, 0.18),
-      (0.8, 0.2, 0.16),
-      (0.9, 0.42, 0.15),
-      (0.86, 0.68, 0.15),
-      (0.66, 0.84, 0.16),
-      (0.4, 0.86, 0.16),
-      (0.18, 0.72, 0.15),
-      (0.1, 0.52, 0.14),
+      (0.18, 0.36, 0.15),
+      (0.36, 0.18, 0.16),
+      (0.6, 0.14, 0.17),
+      (0.8, 0.22, 0.15),
+      (0.89, 0.44, 0.14),
+      (0.84, 0.68, 0.14),
+      (0.64, 0.84, 0.15),
+      (0.4, 0.86, 0.15),
+      (0.19, 0.72, 0.14),
+      (0.12, 0.54, 0.13),
     ];
     for (final (x, y, r) in bumps) {
-      body.addOval(
-        Rect.fromCircle(center: Offset(w * x, h * y), radius: w * r),
-      );
+      final bump = Path()
+        ..addOval(Rect.fromCircle(center: Offset(w * x, h * y), radius: w * r));
+      body = Path.combine(PathOperation.union, body, bump);
     }
-    body.addRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(w * 0.08, h * 0.1, w * 0.84, h * 0.8),
-        Radius.circular(w * 0.2),
-      ),
-    );
-    // Tail circles toward the cat.
-    body.addOval(
-      Rect.fromCircle(center: Offset(w * 0.14, h * 1.02), radius: w * 0.045),
-    );
-    body.addOval(
-      Rect.fromCircle(center: Offset(w * 0.05, h * 1.12), radius: w * 0.028),
-    );
     canvas.drawPath(body, Paint()..color = Colors.white);
     canvas.drawPath(
       body,
       Paint()
         ..color = const Color(0xFF0B8A2A)
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 3.2,
+        ..strokeWidth = 3.4,
     );
-    // Cover the inner stroke lines where bumps overlap the body.
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(w * 0.14, h * 0.16, w * 0.72, h * 0.68),
-        Radius.circular(w * 0.18),
-      ),
-      Paint()..color = Colors.white,
-    );
+    // Tail circles toward the cat's hand.
+    for (final (x, y, r) in [(0.16, 1.04, 0.042), (0.07, 1.14, 0.026)]) {
+      final circle = Path()
+        ..addOval(Rect.fromCircle(center: Offset(w * x, h * y), radius: w * r));
+      canvas.drawPath(circle, Paint()..color = Colors.white);
+      canvas.drawPath(
+        circle,
+        Paint()
+          ..color = const Color(0xFF0B8A2A)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 3,
+      );
+    }
   }
 
   @override
