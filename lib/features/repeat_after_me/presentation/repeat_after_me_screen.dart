@@ -743,7 +743,7 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
             child: Column(
               children: [
                 Align(alignment: Alignment.centerLeft, child: _backButton()),
-                SizedBox(height: height * 0.07),
+                SizedBox(height: height * 0.135),
                 Padding(
                   padding: EdgeInsets.only(left: width * 0.04),
                   child: _bubble(
