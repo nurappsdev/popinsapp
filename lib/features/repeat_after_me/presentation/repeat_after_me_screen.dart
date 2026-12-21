@@ -44,6 +44,9 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
   bool _speechReady = false;
   String _heard = '';
 
+  /// Live microphone level, 0 = silent, 1 = very loud.
+  double _soundLevel = 0;
+
   RepeatWord get _word => repeatAfterMeWords[_index];
 
   @override
@@ -59,6 +62,7 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
       _stage = _Stage.listening;
       _answer = _Answer.none;
       _heard = '';
+      _soundLevel = 0;
     });
     if (!_speechReady) {
       _speechReady = await _speech.initialize(
@@ -83,17 +87,36 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
     }
     await _speech.listen(
       onResult: _onSpeechResult,
+      // Dynamic voice level: quiet voice = small movement,
+      // loud voice = big movement, silence = still.
+      onSoundLevelChange: (level) {
+        if (!mounted || _stage != _Stage.listening) return;
+        // Platform level is roughly -2 (silent) to 10 (loud).
+        final normalized = ((level + 2) / 12).clamp(0.0, 1.0);
+        setState(() => _soundLevel = normalized);
+      },
       listenOptions: SpeechListenOptions(
         localeId: 'en_US',
-        listenFor: const Duration(seconds: 8),
+        listenFor: const Duration(seconds: 10),
         pauseFor: const Duration(seconds: 3),
+        partialResults: true,
+        cancelOnError: false,
+        autoPunctuation: false,
       ),
     );
   }
 
   void _onSpeechResult(SpeechRecognitionResult result) {
-    _heard = result.recognizedWords;
-    if (result.finalResult) _finishListening();
+    if (result.recognizedWords.isNotEmpty) {
+      _heard = result.recognizedWords;
+    }
+    // Do not wait for a final result that may never come:
+    // as soon as a partial result matches the word, it is a success.
+    if (_word.matchesSpeech(_heard)) {
+      _finishListening();
+    } else if (result.finalResult) {
+      _finishListening();
+    }
   }
 
   bool _finishing = false;
@@ -107,12 +130,17 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
     setState(() {
       _stage = _Stage.word;
       _answer = matched ? _Answer.correct : _Answer.wrong;
+      _soundLevel = 0;
     });
     _finishing = false;
     if (matched) {
       await widget.ttsService.speak('Great job! ${_word.titleName}!');
-      await Future<void>.delayed(const Duration(milliseconds: 1200));
-      if (mounted) setState(() => _stage = _Stage.completed);
+      await Future<void>.delayed(const Duration(milliseconds: 1400));
+      if (!mounted) return;
+      setState(() => _stage = _Stage.completed);
+      // Correct word: move on to the next word by itself.
+      await Future<void>.delayed(const Duration(milliseconds: 2200));
+      if (mounted && _stage == _Stage.completed) _nextWord();
     } else {
       await widget.ttsService.speak('Oops! Try again. Say ${_word.titleName}!');
     }
@@ -346,6 +374,44 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
     );
   }
 
+  /// Listening mic whose rings grow with the voice level:
+  /// silent = still, quiet voice = small, loud voice = big.
+  Widget _listeningMic(double width) {
+    final scale = 1 + _soundLevel * 0.22;
+    return AnimatedScale(
+      scale: scale,
+      duration: const Duration(milliseconds: 120),
+      child: _micButton(width, onTap: _finishListening),
+    );
+  }
+
+  /// Voice bars that rise and fall with the live sound level.
+  Widget _voiceBars(double width) {
+    const phases = [0.45, 0.8, 1.0, 0.8, 0.45];
+    return SizedBox(
+      height: 54,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          for (final phase in phases)
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 110),
+              width: 9,
+              height: 8 + _soundLevel * 44 * phase,
+              margin: const EdgeInsets.symmetric(horizontal: 4),
+              decoration: BoxDecoration(
+                color: _soundLevel > 0.04
+                    ? _green
+                    : _green.withValues(alpha: 0.3),
+                borderRadius: BorderRadius.circular(999),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
   // ---------- intro ----------
 
   Widget _intro(double width, double height) {
@@ -516,6 +582,10 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
                     ),
                   ),
                 ),
+                if (_answer != _Answer.none) ...[
+                  SizedBox(height: height * 0.012),
+                  _answerBadge(width),
+                ],
                 SizedBox(height: height * 0.018),
                 // Play first: hear the correct spelling.
                 Material(
@@ -592,6 +662,45 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
     );
   }
 
+  /// Sign under the word: green check when correct,
+  /// yellow/red cross when the word was not said correctly.
+  Widget _answerBadge(double width) {
+    final correct = _answer == _Answer.correct;
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: width * 0.05, vertical: 7),
+      decoration: BoxDecoration(
+        color: correct ? const Color(0xFFDFF6E2) : const Color(0xFFFFF3C4),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(
+          color: correct ? _green : const Color(0xFFF2B705),
+          width: 2,
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            correct ? Icons.check_circle : Icons.cancel,
+            size: 22,
+            color: correct ? _green : const Color(0xFFE53935),
+          ),
+          const SizedBox(width: 7),
+          Text(
+            correct ? 'Great job! Correct!' : 'Try again!',
+            style: TextStyle(
+              fontFamily: 'Fredoka',
+              fontSize: (width * 0.042).clamp(14.0, 18.0),
+              fontWeight: FontWeight.w700,
+              color: correct
+                  ? const Color(0xFF0B6E4F)
+                  : const Color(0xFFB26A00),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   // ---------- listening ----------
 
   Widget _listening(double width, double height) {
@@ -634,8 +743,12 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
                       top: Radius.elliptical(220, 90),
                     ),
                   ),
-                  child: Center(
-                    child: _micButton(width, onTap: _finishListening),
+                  child: Column(
+                    children: [
+                      _listeningMic(width),
+                      SizedBox(height: height * 0.015),
+                      _voiceBars(width),
+                    ],
                   ),
                 ),
               ],
