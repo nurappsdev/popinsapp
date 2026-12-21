@@ -426,7 +426,7 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
         ),
         Positioned(
           left: width * 0.02,
-          bottom: height * 0.11,
+          bottom: height * 0.185,
           child: Image.asset(
             'assets/images/repeat_intro_cat.png',
             width: width * 0.52,
