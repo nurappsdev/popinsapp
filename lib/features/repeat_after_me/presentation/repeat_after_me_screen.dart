@@ -584,7 +584,7 @@ class _RepeatAfterMeScreenState extends State<RepeatAfterMeScreen> {
                     const SizedBox(width: 46),
                   ],
                 ),
-                SizedBox(height: height * 0.055),
+                SizedBox(height: height * 0.105),
                 _animalCard(
                   width,
                   maxSize: (height * 0.27).clamp(150.0, 240.0),
