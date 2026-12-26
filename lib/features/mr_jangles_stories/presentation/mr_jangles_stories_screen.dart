@@ -787,7 +787,7 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
                     height: width * 0.58,
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(34),
+                      borderRadius: BorderRadius.circular(38),
                       border: Border.all(
                         color: const Color(0xFF7ED957),
                         width: 3,
@@ -1063,7 +1063,7 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
 
   Widget _wordChip(String w) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
@@ -1073,7 +1073,7 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
         w,
         style: const TextStyle(
           fontFamily: 'Fredoka',
-          fontSize: 19,
+          fontSize: 21,
           fontWeight: FontWeight.w600,
         ),
       ),
@@ -1134,10 +1134,10 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
         clipBehavior: Clip.none,
         children: [
           Container(
-            padding: EdgeInsets.symmetric(vertical: width * 0.075),
+            padding: EdgeInsets.symmetric(vertical: width * 0.095),
             decoration: BoxDecoration(
               color: isWrong ? const Color(0xFFE53935) : color,
-              borderRadius: BorderRadius.circular(26),
+              borderRadius: BorderRadius.circular(30),
               border: isCorrect
                   ? Border.all(color: Colors.white, width: 4)
                   : null,
