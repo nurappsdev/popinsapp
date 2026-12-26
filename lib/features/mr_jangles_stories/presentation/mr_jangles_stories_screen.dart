@@ -343,15 +343,18 @@ class MrJanglesStoriesScreen extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           _greenBtn(level.$4, () {
-            if (i == 0 || i == 1) {
+            if (i < 4) {
               Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => SentencePuzzleScreen(
                     ttsService: ttsService,
-                    puzzles: i == 0
-                        ? SentencePuzzleScreen.level1
-                        : SentencePuzzleScreen.level2,
-                    levelName: i == 0 ? 'Level 1' : 'Level 2',
+                    puzzles: [
+                      SentencePuzzleScreen.level1,
+                      SentencePuzzleScreen.level2,
+                      SentencePuzzleScreen.level3,
+                      SentencePuzzleScreen.level4,
+                    ][i],
+                    levelName: 'Level ${i + 1}',
                   ),
                 ),
               );
@@ -421,15 +424,22 @@ class JanglesPuzzle {
     this.answer,
     this.options,
     this.emoji,
-    this.asset,
-  );
+    this.asset, {
+    this.middle = '',
+    this.answer2,
+  });
   final String before;
   final String after;
   final String answer;
   final List<String> options;
   final String emoji;
   final String? asset;
-  String get sentence => '$before ${answer.toLowerCase()} $after';
+  final String middle;
+  final String? answer2;
+  String get sentence => answer2 == null
+      ? '$before ${answer.toLowerCase()} $after'.trim()
+      : '$before ${answer.toLowerCase()} $middle ${answer2!.toLowerCase()} $after'
+            .trim();
 }
 
 /// Level 1: 10 sentence puzzles. Correct word -> next step.
@@ -612,6 +622,194 @@ class SentencePuzzleScreen extends StatefulWidget {
     ),
   ];
 
+  static const level3 = <JanglesPuzzle>[
+    JanglesPuzzle(
+      'The',
+      'is in the sea.',
+      'Whale',
+      ['Whale', 'monkey', 'Hat'],
+      '🐳',
+      'assets/images/jangles_whale.png',
+    ),
+    JanglesPuzzle(
+      'A',
+      'climbs up the tree.',
+      'Monkey',
+      ['Monkey', 'Frog', 'Hat'],
+      '🐵',
+      'assets/images/jangles_monkey.png',
+    ),
+    JanglesPuzzle(
+      'The',
+      'shines at night',
+      'Star',
+      ['Star', 'Frog', 'Hat'],
+      '⭐',
+      'assets/images/jangles_star.png',
+    ),
+    JanglesPuzzle(
+      'I like to eat',
+      'for lunch.',
+      'Bread',
+      ['Bread', 'Frog', 'Hat'],
+      '🍞',
+      'assets/images/jangles_bread.png',
+    ),
+    JanglesPuzzle(
+      'The',
+      'is on the garden.',
+      'Flower',
+      ['Flower', 'Frog', 'Hat'],
+      '🌸',
+      'assets/images/jangles_flower.png',
+    ),
+    JanglesPuzzle(
+      'A',
+      'has long neck.',
+      'Giraffe',
+      ['Giraffe', 'Frog', 'Hat'],
+      '🦒',
+      'assets/images/jangles_giraffe.png',
+    ),
+    JanglesPuzzle(
+      'The',
+      'is very cold.',
+      'Water',
+      ['Water', 'Frog', 'Hat'],
+      '💧',
+      'assets/images/jangles_water.png',
+    ),
+    JanglesPuzzle(
+      'The',
+      'is very soft.',
+      'Pillow',
+      ['Pillow', 'Frog', 'Hat'],
+      '🛏️',
+      'assets/images/jangles_pillow.png',
+    ),
+    JanglesPuzzle(
+      'The',
+      'lives in the forest.',
+      'Rabbit',
+      ['Rabbit', 'Frog', 'Hat'],
+      '🐰',
+      'assets/images/jangles_rabbit.png',
+    ),
+    JanglesPuzzle(
+      'The',
+      'is on the table.',
+      'Pencil',
+      ['Pencil', 'Frog', 'Hat'],
+      '✏️',
+      'assets/images/jangles_pencil.png',
+    ),
+  ];
+
+  /// Level 4: two DROP WORD blanks. Tap both correct words in order;
+  /// wrong word shows error. No picture card in Figma.
+  static const level4 = <JanglesPuzzle>[
+    JanglesPuzzle(
+      'The',
+      '',
+      'Grumpy',
+      ['Grumpy', 'Sleep', 'Hat'],
+      '',
+      null,
+      middle: 'dragon likes to',
+      answer2: 'Sleep',
+    ),
+    JanglesPuzzle(
+      'A',
+      'fast.',
+      'happy',
+      ['happy', 'run', 'Hat'],
+      '',
+      null,
+      middle: 'rabit can',
+      answer2: 'run',
+    ),
+    JanglesPuzzle(
+      'The',
+      '',
+      'Sleepy',
+      ['Sleepy', 'Chair', 'Hat'],
+      '',
+      null,
+      middle: 'cats sits on the',
+      answer2: 'Chair',
+    ),
+    JanglesPuzzle(
+      'My',
+      'in the park.',
+      'Playful',
+      ['Playful', 'Play', 'Hat'],
+      '',
+      null,
+      middle: 'dog likes to',
+      answer2: 'Play',
+    ),
+    JanglesPuzzle(
+      'The',
+      'song.',
+      'Little',
+      ['Little', 'Happy', 'Hat'],
+      '',
+      null,
+      middle: 'birds sing a',
+      answer2: 'Happy',
+    ),
+    JanglesPuzzle(
+      'A',
+      'water.',
+      'Golden',
+      ['Golden', 'Blue', 'Hat'],
+      '',
+      null,
+      middle: 'fish swims In the',
+      answer2: 'Blue',
+    ),
+    JanglesPuzzle(
+      'The',
+      'honey.',
+      'Hungry',
+      ['Hungry', 'Sweet', 'Hat'],
+      '',
+      null,
+      middle: 'bear eats',
+      answer2: 'Sweet',
+    ),
+    JanglesPuzzle(
+      'A',
+      'leaf.',
+      'Green',
+      ['Green', 'Big', 'Hat'],
+      '',
+      null,
+      middle: 'frog jump on the',
+      answer2: 'Big',
+    ),
+    JanglesPuzzle(
+      'The',
+      '',
+      'Wise',
+      ['Wise', 'Night', 'Hat'],
+      '',
+      null,
+      middle: 'flies at',
+      answer2: 'Night',
+    ),
+    JanglesPuzzle(
+      'The',
+      '',
+      'Slow',
+      ['Slow', 'Slowly', 'Hat'],
+      '',
+      null,
+      middle: 'turtle walks very',
+      answer2: 'Slowly',
+    ),
+  ];
+
   @override
   State<SentencePuzzleScreen> createState() => _SentencePuzzleScreenState();
 }
@@ -620,16 +818,24 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
   int _index = 0;
   String? _wrong;
   bool _correct = false;
+  int _filled = 0;
 
   JanglesPuzzle get _p => widget.puzzles[_index];
 
   void _choose(String word) {
     if (_correct) return;
-    if (word == _p.answer) {
+    final expected = _filled == 0 ? _p.answer : _p.answer2;
+    if (word == expected) {
+      final total = _p.answer2 == null ? 1 : 2;
       setState(() {
-        _correct = true;
+        _filled++;
         _wrong = null;
+        _correct = _filled >= total;
       });
+      if (!_correct) {
+        widget.ttsService.speak('Good! One more word!');
+        return;
+      }
       // Stay on this screen until the sentence voice finishes.
       widget.ttsService.speakAndWait('Correct! ${_p.sentence}').then((_) {
         if (!mounted) return;
@@ -640,6 +846,7 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
           setState(() {
             _index++;
             _correct = false;
+            _filled = 0;
           });
         }
       });
@@ -782,34 +989,37 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
                     ],
                   ),
                   SizedBox(height: height * 0.035),
-                  Container(
-                    width: width * 0.58,
-                    height: width * 0.58,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(38),
-                      border: Border.all(
-                        color: const Color(0xFF7ED957),
-                        width: 3,
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.12),
-                          blurRadius: 16,
-                          offset: const Offset(0, 8),
+                  if (_p.asset != null || _p.emoji.isNotEmpty)
+                    Container(
+                      width: width * 0.58,
+                      height: width * 0.58,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(38),
+                        border: Border.all(
+                          color: const Color(0xFF7ED957),
+                          width: 3,
                         ),
-                      ],
-                    ),
-                    padding: EdgeInsets.all(width * 0.05),
-                    child: _p.asset != null
-                        ? Image.asset(_p.asset!, fit: BoxFit.contain)
-                        : Center(
-                            child: Text(
-                              _p.emoji,
-                              style: TextStyle(fontSize: width * 0.3),
-                            ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.12),
+                            blurRadius: 16,
+                            offset: const Offset(0, 8),
                           ),
-                  ),
+                        ],
+                      ),
+                      padding: EdgeInsets.all(width * 0.05),
+                      child: _p.asset != null
+                          ? Image.asset(_p.asset!, fit: BoxFit.contain)
+                          : Center(
+                              child: Text(
+                                _p.emoji,
+                                style: TextStyle(fontSize: width * 0.3),
+                              ),
+                            ),
+                    ),
+                  if (_p.asset == null && _p.emoji.isEmpty)
+                    SizedBox(height: height * 0.06),
                   SizedBox(height: height * 0.025),
                   Align(
                     alignment: Alignment.centerRight,
@@ -872,7 +1082,11 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
                           crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
                             for (final w in _p.before.split(' ')) _wordChip(w),
-                            _dropChip(),
+                            _dropChip(0),
+                            if (_p.middle.isNotEmpty)
+                              for (final w in _p.middle.split(' '))
+                                _wordChip(w),
+                            if (_p.answer2 != null) _dropChip(1),
                             if (_p.after.isNotEmpty)
                               for (final w in _p.after.split(' ')) _wordChip(w),
                           ],
@@ -1080,11 +1294,13 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
     );
   }
 
-  Widget _dropChip() {
+  Widget _dropChip(int slot) {
+    final filled = _filled > slot;
+    final word = slot == 0 ? _p.answer : (_p.answer2 ?? '');
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        color: _correct ? const Color(0xFFDFF5DF) : const Color(0xFFEFF9F0),
+        color: filled ? const Color(0xFFDFF5DF) : const Color(0xFFEFF9F0),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: _wrong != null
@@ -1097,12 +1313,12 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            _correct ? _p.answer : '? *',
+            filled ? word : '? *',
             style: TextStyle(
               fontFamily: 'Fredoka',
               fontSize: 19,
               fontWeight: FontWeight.w700,
-              color: _correct ? const Color(0xFF0B7A24) : Colors.black87,
+              color: filled ? const Color(0xFF0B7A24) : Colors.black87,
             ),
           ),
           Container(
@@ -1127,7 +1343,9 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
 
   Widget _optionBtn(String word, Color color, double width) {
     final isWrong = _wrong == word;
-    final isCorrect = _correct && word == _p.answer;
+    final isCorrect =
+        (word == _p.answer && _filled > 0) ||
+        (word == _p.answer2 && _filled > 1);
     return GestureDetector(
       onTap: () => _choose(word),
       child: Stack(
