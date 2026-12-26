@@ -4,6 +4,7 @@ import '../../../core/services/tts_service.dart';
 import '../../find_the_friend/presentation/find_the_friend_screen.dart';
 import '../../repeat_after_me/presentation/repeat_after_me_screen.dart';
 import '../../tap_the_sound/presentation/tap_the_sound_screen.dart';
+import '../../word_bubble_pop/presentation/word_bubble_pop_screen.dart';
 import '../data/logic_games_data.dart';
 import '../domain/logic_game.dart';
 import 'widgets/logic_game_card.dart';
@@ -26,6 +27,12 @@ void openLogicGame(
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => FindTheFriendScreen(ttsService: ttsService),
+      ),
+    );
+  } else if (game.name == 'Word Bubble Pop') {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => WordBubblePopScreen(ttsService: ttsService),
       ),
     );
   } else if (game.name == 'The Popins') {

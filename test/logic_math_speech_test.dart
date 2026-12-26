@@ -5,13 +5,14 @@ import 'package:popinsapp/features/logic_math_speech/data/logic_games_data.dart'
 import 'package:popinsapp/features/logic_math_speech/presentation/logic_math_speech_screen.dart';
 
 void main() {
-  test('Logic games are the 6 sample cards in order', () {
+  test('Logic games are the sample cards plus Word Bubble Pop in order', () {
     expect(logicGames.map((g) => g.name).toList(), [
       'ZIPPY',
       'YOYO',
       'Gillie',
       'Mr. Jangles',
       'The Popins',
+      'Word Bubble Pop',
       'SkipinRoo',
     ]);
   });

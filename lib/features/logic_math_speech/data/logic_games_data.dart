@@ -60,6 +60,17 @@ const logicGames = <LogicGame>[
     stars: 3,
   ),
   LogicGame(
+    name: 'Word Bubble Pop',
+    tag: 'Words',
+    level: 'Lv. 1',
+    subtitle: 'Pop the right word bubble',
+    imageAsset: 'assets/images/find_dog.png',
+    fallbackAsset: 'assets/images/find_dog.png',
+    color: Color(0xFF2EAB3B),
+    points: 49,
+    stars: 3,
+  ),
+  LogicGame(
     name: 'SkipinRoo',
     tag: 'Move!',
     level: 'Lv. 3',
