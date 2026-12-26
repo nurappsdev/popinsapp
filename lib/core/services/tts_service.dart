@@ -16,6 +16,23 @@ class TtsService {
     }
   }
 
+  /// Speaks and waits until the voice finishes (with a safety timeout),
+  /// so the screen can stay until the sentence is fully heard.
+  Future<void> speakAndWait(String text) async {
+    if (!_ready) await init();
+    try {
+      await _tts.awaitSpeakCompletion(true);
+      await _tts.stop();
+      await _tts.speak(text).timeout(const Duration(seconds: 12));
+    } catch (_) {
+      // Voice is best-effort; never block the game forever.
+    } finally {
+      try {
+        await _tts.awaitSpeakCompletion(false);
+      } catch (_) {}
+    }
+  }
+
   Future<void> speak(String text) async {
     if (!_ready) await init();
     try {

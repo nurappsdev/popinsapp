@@ -630,8 +630,8 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
         _correct = true;
         _wrong = null;
       });
-      widget.ttsService.speak('Correct! ${_p.sentence}');
-      Future<void>.delayed(const Duration(milliseconds: 1200), () {
+      // Stay on this screen until the sentence voice finishes.
+      widget.ttsService.speakAndWait('Correct! ${_p.sentence}').then((_) {
         if (!mounted) return;
         if (_index + 1 >= widget.puzzles.length) {
           widget.ttsService.speak('Well done! ${widget.levelName} complete!');
