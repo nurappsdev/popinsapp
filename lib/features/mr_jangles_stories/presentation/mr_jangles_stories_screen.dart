@@ -343,10 +343,16 @@ class MrJanglesStoriesScreen extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           _greenBtn(level.$4, () {
-            if (i == 0) {
+            if (i == 0 || i == 1) {
               Navigator.of(context).push(
                 MaterialPageRoute<void>(
-                  builder: (_) => SentencePuzzleScreen(ttsService: ttsService),
+                  builder: (_) => SentencePuzzleScreen(
+                    ttsService: ttsService,
+                    puzzles: i == 0
+                        ? SentencePuzzleScreen.level1
+                        : SentencePuzzleScreen.level2,
+                    levelName: i == 0 ? 'Level 1' : 'Level 2',
+                  ),
                 ),
               );
             } else {
@@ -408,8 +414,8 @@ class MrJanglesStoriesScreen extends StatelessWidget {
   }
 }
 
-class _Puzzle {
-  const _Puzzle(
+class JanglesPuzzle {
+  const JanglesPuzzle(
     this.before,
     this.after,
     this.answer,
@@ -429,12 +435,19 @@ class _Puzzle {
 /// Level 1: 10 sentence puzzles. Correct word -> next step.
 /// Wrong word -> error, stay on the same step.
 class SentencePuzzleScreen extends StatefulWidget {
-  const SentencePuzzleScreen({required this.ttsService, super.key});
+  const SentencePuzzleScreen({
+    required this.ttsService,
+    this.puzzles = level1,
+    this.levelName = 'Level 1',
+    super.key,
+  });
 
   final TtsService ttsService;
+  final List<JanglesPuzzle> puzzles;
+  final String levelName;
 
-  static const puzzles = <_Puzzle>[
-    _Puzzle(
+  static const level1 = <JanglesPuzzle>[
+    JanglesPuzzle(
       'A',
       'sat on the mat.',
       'Cat',
@@ -442,7 +455,7 @@ class SentencePuzzleScreen extends StatefulWidget {
       '🐱',
       'assets/images/jangles_puzzle_cat.png',
     ),
-    _Puzzle(
+    JanglesPuzzle(
       'The',
       'can run fast.',
       'Dog',
@@ -450,7 +463,7 @@ class SentencePuzzleScreen extends StatefulWidget {
       '🐶',
       'assets/images/find_dog.png',
     ),
-    _Puzzle(
+    JanglesPuzzle(
       'I see the big',
       '',
       'Bus',
@@ -458,7 +471,7 @@ class SentencePuzzleScreen extends StatefulWidget {
       '🚌',
       'assets/images/jangles_bus.png',
     ),
-    _Puzzle(
+    JanglesPuzzle(
       'The',
       'is in the sky',
       'Sun',
@@ -466,7 +479,7 @@ class SentencePuzzleScreen extends StatefulWidget {
       '☀️',
       'assets/images/find_sun.png',
     ),
-    _Puzzle(
+    JanglesPuzzle(
       'A',
       'sits on the log.',
       'Bug',
@@ -474,7 +487,7 @@ class SentencePuzzleScreen extends StatefulWidget {
       '🦗',
       'assets/images/jangles_bug.png',
     ),
-    _Puzzle(
+    JanglesPuzzle(
       'The',
       'has a red top.',
       'Cap',
@@ -482,7 +495,7 @@ class SentencePuzzleScreen extends StatefulWidget {
       '🧢',
       'assets/images/jangles_cap.png',
     ),
-    _Puzzle(
+    JanglesPuzzle(
       'I can eat a',
       '',
       'Pie',
@@ -490,7 +503,7 @@ class SentencePuzzleScreen extends StatefulWidget {
       '🥧',
       'assets/images/jangles_pie.png',
     ),
-    _Puzzle(
+    JanglesPuzzle(
       'The',
       'is on the bed.',
       'Hat',
@@ -498,7 +511,7 @@ class SentencePuzzleScreen extends StatefulWidget {
       '👒',
       'assets/images/jangles_hat.png',
     ),
-    _Puzzle(
+    JanglesPuzzle(
       'A',
       'swims in the pond.',
       'Fish',
@@ -506,13 +519,96 @@ class SentencePuzzleScreen extends StatefulWidget {
       '🐠',
       'assets/images/jangles_fish.png',
     ),
-    _Puzzle(
+    JanglesPuzzle(
       'The',
       'is very big.',
       'Cow',
       ['Cow', 'Bug', 'Hat'],
       '🐮',
       'assets/images/find_cow.png',
+    ),
+  ];
+
+  static const level2 = <JanglesPuzzle>[
+    JanglesPuzzle(
+      'The',
+      'can jump high.',
+      'Frog',
+      ['Cat', 'Frog', 'Hat'],
+      '🐸',
+      'assets/images/jangles_frog.png',
+    ),
+    JanglesPuzzle(
+      'A',
+      'flies in the sky.',
+      'bird',
+      ['Cat', 'bird', 'Hat'],
+      '🐦',
+      'assets/images/jangles_bird.png',
+    ),
+    JanglesPuzzle(
+      'The',
+      'swims in the lake.',
+      'Duck',
+      ['Duck', 'monkey', 'Hat'],
+      '🦆',
+      'assets/images/jangles_duck.png',
+    ),
+    JanglesPuzzle(
+      'I see the',
+      'at night.',
+      'Moon',
+      ['Cat', 'monkey', 'Moon'],
+      '🌙',
+      'assets/images/jangles_moon.png',
+    ),
+    JanglesPuzzle(
+      'The',
+      'is on the tree.',
+      'Leaf',
+      ['Leaf', 'monkey', 'Hat'],
+      '🍃',
+      'assets/images/jangles_leaf.png',
+    ),
+    JanglesPuzzle(
+      'A',
+      'runs in the field.',
+      'Horse',
+      ['Horse', 'monkey', 'Hat'],
+      '🐴',
+      'assets/images/jangles_horse.png',
+    ),
+    JanglesPuzzle(
+      'The',
+      'is very sweet.',
+      'Apple',
+      ['Apple', 'monkey', 'Hat'],
+      '🍎',
+      'assets/images/jangles_apple.png',
+    ),
+    JanglesPuzzle(
+      'A',
+      'has a long tail.',
+      'mouse',
+      ['mouse', 'Frog', 'Hat'],
+      '🐭',
+      'assets/images/jangles_mouse.png',
+    ),
+    JanglesPuzzle(
+      'The',
+      'is in the sea.',
+      'Whale',
+      ['Whale', 'monkey', 'Hat'],
+      '🐳',
+      'assets/images/jangles_whale.png',
+    ),
+    JanglesPuzzle(
+      'I can ride my',
+      '',
+      'Bike',
+      ['Bike', 'monkey', 'Hat'],
+      '🏍️',
+      'assets/images/jangles_bike.png',
     ),
   ];
 
@@ -525,7 +621,7 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
   String? _wrong;
   bool _correct = false;
 
-  _Puzzle get _p => SentencePuzzleScreen.puzzles[_index];
+  JanglesPuzzle get _p => widget.puzzles[_index];
 
   void _choose(String word) {
     if (_correct) return;
@@ -537,8 +633,8 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
       widget.ttsService.speak('Correct! ${_p.sentence}');
       Future<void>.delayed(const Duration(milliseconds: 1200), () {
         if (!mounted) return;
-        if (_index + 1 >= SentencePuzzleScreen.puzzles.length) {
-          widget.ttsService.speak('Well done! Level 1 complete!');
+        if (_index + 1 >= widget.puzzles.length) {
+          widget.ttsService.speak('Well done! ${widget.levelName} complete!');
           Navigator.of(context).pop();
         } else {
           setState(() {
@@ -618,7 +714,7 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
                                 child: LinearProgressIndicator(
                                   value:
                                       (_index + (_correct ? 1 : 0)) /
-                                      SentencePuzzleScreen.puzzles.length,
+                                      widget.puzzles.length,
                                   minHeight: 14,
                                   backgroundColor: const Color(0xFFE0F2E0),
                                   color: const Color(0xFF2EAB3B),
