@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/services/tts_service.dart';
 import '../../find_the_friend/presentation/find_the_friend_screen.dart';
+import '../../mr_jangles_stories/presentation/mr_jangles_stories_screen.dart';
 import '../../repeat_after_me/presentation/repeat_after_me_screen.dart';
 import '../../tap_the_sound/presentation/tap_the_sound_screen.dart';
 import '../../word_bubble_pop/presentation/word_bubble_pop_screen.dart';
@@ -27,6 +28,12 @@ void openLogicGame(
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => FindTheFriendScreen(ttsService: ttsService),
+      ),
+    );
+  } else if (game.name == 'Mr. Jangles') {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => MrJanglesStoriesScreen(ttsService: ttsService),
       ),
     );
   } else if (game.name == 'Word Bubble Pop') {
