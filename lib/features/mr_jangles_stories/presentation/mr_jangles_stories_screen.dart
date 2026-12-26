@@ -1019,7 +1019,7 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
                             ),
                     ),
                   if (_p.asset == null && _p.emoji.isEmpty)
-                    SizedBox(height: height * 0.06),
+                    SizedBox(height: height * 0.16),
                   SizedBox(height: height * 0.025),
                   Align(
                     alignment: Alignment.centerRight,
