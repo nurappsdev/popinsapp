@@ -343,7 +343,7 @@ class MrJanglesStoriesScreen extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           _greenBtn(level.$4, () {
-            if (i < 5) {
+            if (i < 6) {
               Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => SentencePuzzleScreen(
@@ -354,6 +354,7 @@ class MrJanglesStoriesScreen extends StatelessWidget {
                       SentencePuzzleScreen.level3,
                       SentencePuzzleScreen.level4,
                       SentencePuzzleScreen.level5,
+                      SentencePuzzleScreen.level6,
                     ][i],
                     levelName: 'Level ${i + 1}',
                   ),
@@ -430,6 +431,10 @@ class JanglesPuzzle {
     this.answer2,
     this.middle2 = '',
     this.answer3,
+    this.middle3 = '',
+    this.answer4,
+    this.middle4 = '',
+    this.answer5,
   });
   final String before;
   final String after;
@@ -441,11 +446,18 @@ class JanglesPuzzle {
   final String? answer2;
   final String middle2;
   final String? answer3;
-  List<String> get answers => [answer, ?answer2, ?answer3];
+  final String middle3;
+  final String? answer4;
+  final String middle4;
+  final String? answer5;
+  List<String> get answers => [answer, ?answer2, ?answer3, ?answer4, ?answer5];
+  List<String> get middles => [middle, middle2, middle3, middle4];
   String get sentence {
     final parts = <String>[before, answer.toLowerCase()];
-    if (answer2 != null) parts.addAll([middle, answer2!.toLowerCase()]);
-    if (answer3 != null) parts.addAll([middle2, answer3!.toLowerCase()]);
+    final mids = middles;
+    for (var i = 1; i < answers.length; i++) {
+      parts.addAll([mids[i - 1], answers[i].toLowerCase()]);
+    }
     parts.add(after);
     return parts.where((e) => e.isNotEmpty).join(' ');
   }
@@ -945,6 +957,150 @@ class SentencePuzzleScreen extends StatefulWidget {
     ),
   ];
 
+  /// Level 6: four DROP WORD blanks (first story five).
+  static const level6 = <JanglesPuzzle>[
+    JanglesPuzzle(
+      'The',
+      '!',
+      'Elephant',
+      ['Elephant', 'Mountain', 'Colorful', 'Waterfall', 'Wonderful'],
+      '',
+      null,
+      middle: 'climbed the',
+      answer2: 'Mountain',
+      middle2: 'and saw a',
+      answer3: 'Colorful',
+      middle3: 'butterfly beside the',
+      answer4: 'Waterfall',
+      middle4: '. She felt',
+      answer5: 'Wonderful',
+    ),
+    JanglesPuzzle(
+      'The',
+      '.',
+      'Astronaut',
+      ['Astronaut', 'Mountain', 'Beautiful', 'Excited'],
+      '',
+      null,
+      middle: 'travelled to the',
+      answer2: 'Mountain',
+      middle2: 'to find a',
+      answer3: 'Beautiful',
+      middle3: 'treasure. He felt very',
+      answer4: 'Excited',
+    ),
+    JanglesPuzzle(
+      'A',
+      'every morning.',
+      'Beautiful',
+      ['Beautiful', 'Enormous', 'Dance', 'Garden'],
+      '',
+      null,
+      middle: 'princess lived in a',
+      answer2: 'Enormous',
+      middle2: 'castle. She loved to',
+      answer3: 'Dance',
+      middle3: 'in the',
+      answer4: 'Garden',
+    ),
+    JanglesPuzzle(
+      'The',
+      '.',
+      'Dolphin',
+      ['Dolphin', 'Waterfall', 'Colorful', 'Mountain'],
+      '',
+      null,
+      middle: 'swam past the',
+      answer2: 'Waterfall',
+      middle2: 'and saw a',
+      answer3: 'Colorful',
+      middle3: 'fish near the',
+      answer4: 'Mountain',
+    ),
+    JanglesPuzzle(
+      'Mr Jangles packed his',
+      '.',
+      'Backpack',
+      ['Backpack', 'Mountain', 'Wonderful', 'Waterfall'],
+      '',
+      null,
+      middle: 'and climbed the',
+      answer2: 'Mountain',
+      middle2: '. At the top he saw a',
+      answer3: 'Wonderful',
+      answer4: 'Waterfall',
+    ),
+    JanglesPuzzle(
+      'The',
+      '.',
+      'Colourful',
+      ['Colourful', 'Garden', 'Beautiful', 'Waterfall'],
+      '',
+      null,
+      middle: 'butterfly flew over the',
+      answer2: 'Garden',
+      middle2: 'and landed on a',
+      answer3: 'Beautiful',
+      middle3: 'flower near the',
+      answer4: 'Waterfall',
+    ),
+    JanglesPuzzle(
+      'The',
+      '.',
+      'Enormous',
+      ['Enormous', 'Garden', 'Waterfall', 'Wonderful'],
+      '',
+      null,
+      middle: 'elephant walked through the',
+      answer2: 'Garden',
+      middle2: 'and drank from the',
+      answer3: 'Waterfall',
+      middle3: '. It felt',
+      answer4: 'Wonderful',
+    ),
+    JanglesPuzzle(
+      'An',
+      '.',
+      'Astronaut',
+      ['Astronaut', 'Mountain', 'Colorful', 'Excited'],
+      '',
+      null,
+      middle: 'landed on the',
+      answer2: 'Mountain',
+      middle2: 'and planted a',
+      answer3: 'Colorful',
+      middle3: 'flag. Everyone felt',
+      answer4: 'Excited',
+    ),
+    JanglesPuzzle(
+      'The',
+      '.',
+      'Beautiful',
+      ['Beautiful', 'Wonderful', 'Waterfall', 'Midnight'],
+      '',
+      null,
+      middle: 'princess wore a',
+      answer2: 'Wonderful',
+      middle2: 'dress and danced beside the',
+      answer3: 'Waterfall',
+      middle3: 'at',
+      answer4: 'Midnight',
+    ),
+    JanglesPuzzle(
+      'The',
+      'hidden inside.',
+      'Energetic',
+      ['Energetic', 'Enormous', 'Beautiful', 'Telephone'],
+      '',
+      null,
+      middle: 'squirrel climbed the',
+      answer2: 'Enormous',
+      middle2: 'tree and found a',
+      answer3: 'Beautiful',
+      answer4: 'Telephone',
+    ),
+  ];
+
   @override
   State<SentencePuzzleScreen> createState() => _SentencePuzzleScreenState();
 }
@@ -1154,7 +1310,9 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
                             ),
                     ),
                   if (_p.asset == null && _p.emoji.isEmpty)
-                    SizedBox(height: height * 0.16),
+                    SizedBox(
+                      height: height * (_p.answers.length >= 4 ? 0.02 : 0.16),
+                    ),
                   SizedBox(height: height * 0.025),
                   Align(
                     alignment: Alignment.centerRight,
@@ -1217,15 +1375,13 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
                           crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
                             for (final w in _p.before.split(' ')) _wordChip(w),
-                            _dropChip(0),
-                            if (_p.middle.isNotEmpty)
-                              for (final w in _p.middle.split(' '))
-                                _wordChip(w),
-                            if (_p.answer2 != null) _dropChip(1),
-                            if (_p.middle2.isNotEmpty)
-                              for (final w in _p.middle2.split(' '))
-                                _wordChip(w),
-                            if (_p.answer3 != null) _dropChip(2),
+                            for (var i = 0; i < _p.answers.length; i++) ...[
+                              _dropChip(i),
+                              if (i < _p.middles.length &&
+                                  _p.middles[i].isNotEmpty)
+                                for (final w in _p.middles[i].split(' '))
+                                  _wordChip(w),
+                            ],
                             if (_p.after.isNotEmpty)
                               for (final w in _p.after.split(' ')) _wordChip(w),
                           ],
@@ -1278,21 +1434,47 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
                     ),
                   ],
                   const Spacer(),
-                  Row(
-                    children: [
-                      for (var i = 0; i < _p.options.length; i++) ...[
-                        Expanded(
-                          child: _optionBtn(
-                            _p.options[i],
-                            colors[i % 3],
-                            width,
+                  if (_p.options.length <= 3)
+                    Row(
+                      children: [
+                        for (var i = 0; i < _p.options.length; i++) ...[
+                          Expanded(
+                            child: _optionBtn(
+                              _p.options[i],
+                              colors[i % 3],
+                              width,
+                            ),
                           ),
-                        ),
-                        if (i < _p.options.length - 1)
-                          SizedBox(width: width * 0.03),
+                          if (i < _p.options.length - 1)
+                            SizedBox(width: width * 0.03),
+                        ],
                       ],
-                    ],
-                  ),
+                    )
+                  else
+                    Wrap(
+                      spacing: width * 0.03,
+                      runSpacing: height * 0.014,
+                      children: [
+                        for (var i = 0; i < _p.options.length; i++)
+                          SizedBox(
+                            width:
+                                i == _p.options.length - 1 &&
+                                    _p.options.length.isOdd
+                                ? width * 0.9
+                                : width * 0.435,
+                            child: _optionBtn(
+                              _p.options[i],
+                              i == _p.options.length - 1 &&
+                                      _p.options.length.isOdd
+                                  ? const Color(0xFF1E9EBC)
+                                  : (i.isEven
+                                        ? const Color(0xFF1E9E2A)
+                                        : const Color(0xFFFF8A2A)),
+                              width,
+                            ),
+                          ),
+                      ],
+                    ),
                   SizedBox(height: height * 0.018),
                   GestureDetector(
                     onTap: () => widget.ttsService.speak(_p.sentence),
@@ -1436,15 +1618,23 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
   Widget _dropChip(int slot) {
     final filled = _filled > slot;
     final word = _p.answers[slot];
+    const chipColors = [
+      Color(0xFF2EAB3B),
+      Color(0xFFFF8A2A),
+      Color(0xFF2EAB3B),
+      Color(0xFF1E9EBC),
+      Color(0xFF9B30D9),
+    ];
+    final chipColor = chipColors[slot % chipColors.length];
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
         color: filled ? const Color(0xFFDFF5DF) : const Color(0xFFEFF9F0),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: _wrong != null
+          color: _wrong != null && !filled
               ? const Color(0xFFE53935)
-              : const Color(0xFF2EAB3B),
+              : chipColor,
           width: 2,
         ),
       ),
@@ -1463,7 +1653,7 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
             decoration: BoxDecoration(
-              color: const Color(0xFF0B7A24),
+              color: chipColor,
               borderRadius: BorderRadius.circular(8),
             ),
             child: const Text(
