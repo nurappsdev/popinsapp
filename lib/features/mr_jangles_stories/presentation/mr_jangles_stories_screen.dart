@@ -343,7 +343,7 @@ class MrJanglesStoriesScreen extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           _greenBtn(level.$4, () {
-            if (i < 4) {
+            if (i < 5) {
               Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => SentencePuzzleScreen(
@@ -353,6 +353,7 @@ class MrJanglesStoriesScreen extends StatelessWidget {
                       SentencePuzzleScreen.level2,
                       SentencePuzzleScreen.level3,
                       SentencePuzzleScreen.level4,
+                      SentencePuzzleScreen.level5,
                     ][i],
                     levelName: 'Level ${i + 1}',
                   ),
@@ -427,6 +428,8 @@ class JanglesPuzzle {
     this.asset, {
     this.middle = '',
     this.answer2,
+    this.middle2 = '',
+    this.answer3,
   });
   final String before;
   final String after;
@@ -436,10 +439,16 @@ class JanglesPuzzle {
   final String? asset;
   final String middle;
   final String? answer2;
-  String get sentence => answer2 == null
-      ? '$before ${answer.toLowerCase()} $after'.trim()
-      : '$before ${answer.toLowerCase()} $middle ${answer2!.toLowerCase()} $after'
-            .trim();
+  final String middle2;
+  final String? answer3;
+  List<String> get answers => [answer, ?answer2, ?answer3];
+  String get sentence {
+    final parts = <String>[before, answer.toLowerCase()];
+    if (answer2 != null) parts.addAll([middle, answer2!.toLowerCase()]);
+    if (answer3 != null) parts.addAll([middle2, answer3!.toLowerCase()]);
+    parts.add(after);
+    return parts.where((e) => e.isNotEmpty).join(' ');
+  }
 }
 
 /// Level 1: 10 sentence puzzles. Correct word -> next step.
@@ -810,6 +819,132 @@ class SentencePuzzleScreen extends StatefulWidget {
     ),
   ];
 
+  /// Level 5: story sentences with three DROP WORD blanks.
+  /// Tap the three correct words in order; wrong word says wrong
+  /// and stays; all three right speaks the full sentence, then next.
+  static const level5 = <JanglesPuzzle>[
+    JanglesPuzzle(
+      'One sunny morning, Mr went to the',
+      '',
+      'Garden',
+      ['Garden', 'Colorful', 'Dance'],
+      '',
+      null,
+      middle: '. He saw a',
+      answer2: 'Colorful',
+      middle2: 'butterfly. It began to',
+      answer3: 'Dance',
+    ),
+    JanglesPuzzle(
+      'Mr Jangles found a',
+      '.',
+      'Small',
+      ['Small', 'Golden', 'Smiled'],
+      '',
+      null,
+      middle: 'box. Inside was a',
+      answer2: 'Golden',
+      middle2: 'Key He opened the door and',
+      answer3: 'Smiled',
+    ),
+    JanglesPuzzle(
+      'A',
+      'bird fly by.',
+      'Sleepy',
+      ['Sleepy', 'Fence', 'Little'],
+      '',
+      null,
+      middle: 'cat sat on the',
+      answer2: 'Fence',
+      middle2: '. It watched a',
+      answer3: 'Little',
+    ),
+    JanglesPuzzle(
+      'Mr Jangles picked a',
+      '!"',
+      'Pretty',
+      ['Pretty', 'Happy', 'Thank you'],
+      '',
+      null,
+      middle: 'flower. He gave it to a',
+      answer2: 'Happy',
+      middle2: 'girl. She said, "',
+      answer3: 'Thank you',
+    ),
+    JanglesPuzzle(
+      'The',
+      'tea.',
+      'Sleepy',
+      ['Sleepy', 'Fence', 'Little'],
+      '',
+      null,
+      middle: 'sun rose over the',
+      answer2: 'Fence',
+      middle2: '. Mr Jangles drank his',
+      answer3: 'Little',
+    ),
+    JanglesPuzzle(
+      'A',
+      'fly.',
+      'green',
+      ['green', 'Pond', 'Tiny'],
+      '',
+      null,
+      middle: 'frog sat by the',
+      answer2: 'Pond',
+      middle2: '. It caught a',
+      answer3: 'Tiny',
+    ),
+    JanglesPuzzle(
+      'Mr Jangles baked a',
+      'it with friends.',
+      'big',
+      ['big', 'Pink', 'Shared'],
+      '',
+      null,
+      middle: 'cake. He added',
+      answer2: 'Pink',
+      middle2: 'icing. Then he',
+      answer3: 'Shared',
+    ),
+    JanglesPuzzle(
+      'The',
+      '',
+      'Cold',
+      ['Cold', 'Trees', 'Warm'],
+      '',
+      null,
+      middle: 'wind blew through the',
+      answer2: 'Trees',
+      middle2: '. Mr Jangles put on his Mr Jangles put on his',
+      answer3: 'Warm',
+    ),
+    JanglesPuzzle(
+      'A',
+      'carrot.',
+      'Small',
+      ['Small', 'Field', 'Crunchy'],
+      '',
+      null,
+      middle: 'rabbit hopped across the',
+      answer2: 'Field',
+      middle2: '. It found a',
+      answer3: 'Crunchy',
+    ),
+    JanglesPuzzle(
+      'Mr Jangles read a',
+      'it very much.',
+      'funny',
+      ['funny', 'Friend', 'loved'],
+      '',
+      null,
+      middle: 'book. The story was about a',
+      answer2: 'Friend',
+      middle2: 'dragon. He',
+      answer3: 'loved',
+    ),
+  ];
+
   @override
   State<SentencePuzzleScreen> createState() => _SentencePuzzleScreenState();
 }
@@ -824,9 +959,9 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
 
   void _choose(String word) {
     if (_correct) return;
-    final expected = _filled == 0 ? _p.answer : _p.answer2;
+    final expected = _p.answers[_filled];
     if (word == expected) {
-      final total = _p.answer2 == null ? 1 : 2;
+      final total = _p.answers.length;
       setState(() {
         _filled++;
         _wrong = null;
@@ -852,7 +987,7 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
       });
     } else {
       setState(() => _wrong = word);
-      widget.ttsService.speak('Oops! Try again. Find the right word!');
+      widget.ttsService.speak('Wrong! Try again. Find the right word!');
     }
   }
 
@@ -1087,6 +1222,10 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
                               for (final w in _p.middle.split(' '))
                                 _wordChip(w),
                             if (_p.answer2 != null) _dropChip(1),
+                            if (_p.middle2.isNotEmpty)
+                              for (final w in _p.middle2.split(' '))
+                                _wordChip(w),
+                            if (_p.answer3 != null) _dropChip(2),
                             if (_p.after.isNotEmpty)
                               for (final w in _p.after.split(' ')) _wordChip(w),
                           ],
@@ -1296,7 +1435,7 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
 
   Widget _dropChip(int slot) {
     final filled = _filled > slot;
-    final word = slot == 0 ? _p.answer : (_p.answer2 ?? '');
+    final word = _p.answers[slot];
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
@@ -1343,9 +1482,7 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
 
   Widget _optionBtn(String word, Color color, double width) {
     final isWrong = _wrong == word;
-    final isCorrect =
-        (word == _p.answer && _filled > 0) ||
-        (word == _p.answer2 && _filled > 1);
+    final isCorrect = _p.answers.take(_filled).contains(word);
     return GestureDetector(
       onTap: () => _choose(word),
       child: Stack(
