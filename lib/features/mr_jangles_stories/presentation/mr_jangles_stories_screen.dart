@@ -1326,7 +1326,13 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
                     ),
                   if (_p.asset == null && _p.emoji.isEmpty)
                     SizedBox(
-                      height: height * (_p.answers.length >= 4 ? 0.005 : 0.16),
+                      height:
+                          height *
+                          (_p.answers.length >= 4
+                              ? 0.005
+                              : _p.answers.length == 3
+                              ? 0.08
+                              : 0.16),
                     ),
                   SizedBox(height: height * 0.025),
                   Align(
@@ -1694,7 +1700,13 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
         children: [
           Container(
             padding: EdgeInsets.symmetric(
-              vertical: width * (_p.options.length > 3 ? 0.055 : 0.095),
+              vertical:
+                  width *
+                  (_p.options.length > 3
+                      ? 0.05
+                      : _p.answers.length >= 3
+                      ? 0.065
+                      : 0.095),
             ),
             decoration: BoxDecoration(
               color: isWrong ? const Color(0xFFE53935) : color,
