@@ -1123,7 +1123,7 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
     final rnd = math.Random(_index * 31 + _p.options.length * 7 + 13);
     do {
       list.shuffle(rnd);
-    } while (list.join() == _p.answers.join());
+    } while (list.take(_p.answers.length).join() == _p.answers.join());
     return list;
   }
 
