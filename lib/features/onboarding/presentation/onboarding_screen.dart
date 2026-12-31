@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/services/tts_service.dart';
-import '../../../core/theme/app_theme.dart';
 import '../../auth/presentation/create_account_screen.dart';
 import '../../home/presentation/home_screen.dart';
 
@@ -31,9 +30,9 @@ class OnboardingScreen extends StatelessWidget {
                 'Play, Learn, & Grow',
                 style: TextStyle(
                   fontFamily: 'Fredoka',
-                  fontSize: (width * 0.082).clamp(28.0, 36.0),
+                  fontSize: (width * 0.08).clamp(28.0, 34.0),
                   fontWeight: FontWeight.w900,
-                  color: AppColors.darkGreen,
+                  color: const Color(0xFF147514),
                 ),
               ),
               SizedBox(height: height * 0.014),
@@ -56,7 +55,7 @@ class OnboardingScreen extends StatelessWidget {
                   children: [
                     _GradientButton(
                       label: "Let's Get Start",
-                      colors: const [Color(0xFF4CC94F), Color(0xFF1E9E2A)],
+                      colors: const [Color(0xFF60D21A), Color(0xFF09A625)],
                       onTap: () => Navigator.of(context).pushReplacement(
                         MaterialPageRoute<void>(
                           builder: (_) => HomeScreen(ttsService: ttsService),
@@ -66,7 +65,7 @@ class OnboardingScreen extends StatelessWidget {
                     SizedBox(height: height * 0.018),
                     _GradientButton(
                       label: 'Create Account',
-                      colors: const [Color(0xFFFFB25E), Color(0xFFFF8A2A)],
+                      colors: const [Color(0xFFFEC28A), Color(0xFFF2933B)],
                       onTap: () => Navigator.of(context).push(
                         MaterialPageRoute<void>(
                           builder: (_) =>
@@ -93,153 +92,214 @@ class _Collage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).width;
+    // Exact Figma frame 402 wide; scale every position from it.
+    final k = (width - width * 0.07) / 402;
+    double x(double v) => v * k;
+    const grad = LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [Color(0xFFFFFFFF), Color(0xFF60D21A)],
+    );
     return SizedBox(
-      height: collageHeight,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      height: x(417),
+      child: Stack(
+        clipBehavior: Clip.none,
         children: [
-          // left column
-          Expanded(
-            flex: 11,
-            child: Column(
-              children: [
-                Expanded(
-                  child: Container(
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [Color(0xFFB9F2B0), Color(0xFF57C84B)],
-                      ),
-                      borderRadius: BorderRadius.circular(36),
-                    ),
-                    padding: const EdgeInsets.fromLTRB(18, 20, 10, 8),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Play &\nLearn!',
-                          style: TextStyle(
-                            fontFamily: 'Fredoka',
-                            fontSize: 31,
-                            fontWeight: FontWeight.w900,
-                            color: Colors.white,
-                            height: 1.1,
-                          ),
-                        ),
-                        Spacer(),
-                        Center(
-                          child: Image.asset(
-                            'assets/images/yoyo_dinosaur.png',
-                            height: 185,
-                            fit: BoxFit.contain,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+          // Left Play & Learn card: 172x336, bottom radius 44.
+          Positioned(
+            left: x(19),
+            top: 0,
+            width: x(172),
+            height: x(336),
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: grad,
+                borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(x(44)),
+                  bottomRight: Radius.circular(x(44)),
                 ),
-                const SizedBox(height: 12),
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 7,
-                  ),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF146B1C),
-                    borderRadius: BorderRadius.circular(30),
-                  ),
-                  child: const Row(
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
-                      CircleAvatar(
-                        radius: 22,
-                        backgroundColor: Color(0xFFFF8A2A),
-                        child: Icon(
-                          Icons.sports_esports,
-                          size: 24,
-                          color: Colors.white,
-                        ),
-                      ),
-                      SizedBox(width: 8),
-                      Text(
-                        'Games !',
-                        style: TextStyle(
-                          fontFamily: 'Fredoka',
-                          fontSize: 23,
-                          fontWeight: FontWeight.w900,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
-          const SizedBox(width: 12),
-          // right column
-          Expanded(
-            flex: 9,
-            child: Column(
-              children: [
-                Expanded(
-                  child: Container(
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [Color(0xFFB9F2B0), Color(0xFF57C84B)],
-                      ),
-                      borderRadius: BorderRadius.circular(28),
-                    ),
-                    padding: const EdgeInsets.all(12),
-                    child: Column(
-                      children: [
-                        Image.asset(
-                          'assets/images/robot.png',
-                          height: 145,
-                          fit: BoxFit.contain,
-                        ),
-                        Spacer(),
-                        Text(
-                          'Take Challenge',
-                          style: TextStyle(
-                            fontFamily: 'Fredoka',
-                            fontSize: 18,
-                            fontWeight: FontWeight.w900,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+          Positioned(
+            left: x(36),
+            top: x(88),
+            child: Text(
+              'Play &\nLearn!',
+              style: TextStyle(
+                fontFamily: 'Fredoka',
+                fontSize: x(28),
+                fontWeight: FontWeight.w900,
+                color: Colors.white,
+                height: 1.05,
+              ),
+            ),
+          ),
+          // Pedestal ellipses under dinosaur.
+          Positioned(
+            left: x(36),
+            top: x(263),
+            child: Container(
+              width: x(137),
+              height: x(62),
+              decoration: const BoxDecoration(
+                color: Color(0xFFD9D9D9),
+                borderRadius: BorderRadius.all(Radius.elliptical(80, 32)),
+              ),
+            ),
+          ),
+          Positioned(
+            left: x(36),
+            top: x(256),
+            child: Container(
+              width: x(137),
+              height: x(62),
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.all(Radius.elliptical(80, 32)),
+              ),
+            ),
+          ),
+          Positioned(
+            left: x(36),
+            top: x(163),
+            child: Image.asset(
+              'assets/images/onboard_dino.png',
+              width: x(140),
+              height: x(151),
+              fit: BoxFit.contain,
+            ),
+          ),
+          // Games pill: rounded left, squared bottom-right.
+          Positioned(
+            left: x(19),
+            top: x(356),
+            width: x(173),
+            height: x(61),
+            child: Container(
+              decoration: BoxDecoration(
+                color: const Color(0xFF147514),
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(x(100)),
+                  bottomLeft: Radius.circular(x(100)),
+                  topRight: Radius.circular(x(32)),
                 ),
-                const SizedBox(height: 14),
-                Expanded(
-                  child: Container(
-                    decoration: BoxDecoration(
+              ),
+              child: Row(
+                children: [
+                  SizedBox(width: x(7)),
+                  Container(
+                    width: x(48),
+                    height: x(48),
+                    decoration: const BoxDecoration(
+                      color: Color(0xFFF2933B),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.emoji_events,
+                      size: x(29),
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(28),
-                      boxShadow: const [
-                        BoxShadow(
-                          color: Color(0xFFD8F3DC),
-                          blurRadius: 16,
-                          offset: Offset(0, 6),
-                        ),
-                      ],
-                    ),
-                    child: Center(
-                      child: Image.asset(
-                        'assets/images/kangaroo.png',
-                        height: 155,
-                        fit: BoxFit.contain,
-                      ),
                     ),
                   ),
+                  SizedBox(width: x(8)),
+                  Text(
+                    'Games !',
+                    style: TextStyle(
+                      fontFamily: 'Fredoka',
+                      fontSize: x(24),
+                      fontWeight: FontWeight.w900,
+                      color: Colors.white,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          // Take Challenge band behind robot card bottom.
+          Positioned(
+            left: x(211),
+            top: x(150),
+            width: x(172),
+            height: x(83),
+            child: Container(
+              decoration: BoxDecoration(
+                color: const Color(0xFF60D21A),
+                borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(x(32)),
                 ),
-              ],
+              ),
+            ),
+          ),
+          // Robot card.
+          Positioned(
+            left: x(211),
+            top: 0,
+            width: x(172),
+            height: x(183),
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: grad,
+                borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(x(32)),
+                ),
+                border: Border.all(color: Colors.white, width: x(5)),
+              ),
+            ),
+          ),
+          Positioned(
+            left: x(249),
+            top: x(31),
+            child: Image.asset(
+              'assets/images/onboard_robot.png',
+              width: x(110),
+              height: x(129),
+              fit: BoxFit.contain,
+            ),
+          ),
+          Positioned(
+            left: x(230),
+            top: x(196),
+            width: x(141),
+            child: Text(
+              'Take Challenge',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontFamily: 'Fredoka',
+                fontSize: x(20),
+                fontWeight: FontWeight.w900,
+                color: Colors.white,
+              ),
+            ),
+          ),
+          // Kangaroo card.
+          Positioned(
+            left: x(211),
+            top: x(253),
+            width: x(172),
+            height: x(164),
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(x(32)),
+                boxShadow: [
+                  BoxShadow(
+                    color: const Color(0xFF60D21A).withValues(alpha: 0.5),
+                    blurRadius: x(12),
+                    offset: Offset(0, x(4)),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Positioned(
+            left: x(247),
+            top: x(280),
+            child: Image.asset(
+              'assets/images/onboard_kangaroo.png',
+              width: x(100),
+              height: x(111),
+              fit: BoxFit.contain,
             ),
           ),
         ],
