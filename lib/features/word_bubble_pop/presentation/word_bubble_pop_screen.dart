@@ -98,6 +98,16 @@ class _WordBubblePopScreenState extends State<WordBubblePopScreen> {
 
   Widget _game(double width, double height) {
     final d = _distractors;
+    // Correct bubble moves around: upore, nice, bame, dane, majhe.
+    const slots = <(double, double)>[
+      (0.08, 0.06),
+      (0.60, 0.10),
+      (0.10, 0.58),
+      (0.62, 0.56),
+      (0.27, 0.20),
+    ];
+    final correctSlot = (_index * 2 + 1) % slots.length;
+    var di = 0;
     return Stack(
       children: [
         Positioned.fill(
@@ -121,21 +131,27 @@ class _WordBubblePopScreenState extends State<WordBubblePopScreen> {
               Expanded(
                 child: Stack(
                   children: [
-                    _bubbleAt(width, height, d[0], 0.08, 0.06, 0.34),
-                    _bubbleAt(width, height, d[1], 0.60, 0.10, 0.34),
-                    _bubbleAt(width, height, d[2], 0.10, 0.58, 0.34),
-                    _bubbleAt(width, height, d[3], 0.62, 0.56, 0.34),
-                    // Big center hero bubble.
-                    Positioned(
-                      left: width * 0.27,
-                      top: height * 0.20,
-                      child: _popped
-                          ? _popDots(width * 0.46)
-                          : GestureDetector(
-                              onTap: _tapCenter,
-                              child: _bubble(width * 0.46, _asset, hero: true),
-                            ),
-                    ),
+                    for (var slot = 0; slot < slots.length; slot++)
+                      if (slot == correctSlot)
+                        Positioned(
+                          left: width * slots[slot].$1,
+                          top: height * slots[slot].$2,
+                          child: _popped
+                              ? _popDots(width * 0.40)
+                              : GestureDetector(
+                                  onTap: _tapCenter,
+                                  child: _bubble(width * 0.40, _asset),
+                                ),
+                        )
+                      else
+                        _bubbleAt(
+                          width,
+                          height,
+                          d[di++],
+                          slots[slot].$1,
+                          slots[slot].$2,
+                          0.40,
+                        ),
                   ],
                 ),
               ),

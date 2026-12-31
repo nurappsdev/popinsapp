@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../../core/services/tts_service.dart';
@@ -1113,6 +1115,18 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
 
   JanglesPuzzle get _p => widget.puzzles[_index];
 
+  /// Options shuffled (age-pore) so correct words are not serial.
+  /// Same shuffle for a puzzle every rebuild.
+  List<String> get _options {
+    if (_p.answers.length < 2) return _p.options;
+    final list = List<String>.of(_p.options);
+    final rnd = math.Random(_index * 31 + _p.options.length * 7 + 13);
+    do {
+      list.shuffle(rnd);
+    } while (list.join() == _p.answers.join());
+    return list;
+  }
+
   void _choose(String word) {
     if (_correct) return;
     final expected = _p.answers[_filled];
@@ -1434,18 +1448,18 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
                     ),
                   ],
                   const Spacer(),
-                  if (_p.options.length <= 3)
+                  if (_options.length <= 3)
                     Row(
                       children: [
-                        for (var i = 0; i < _p.options.length; i++) ...[
+                        for (var i = 0; i < _options.length; i++) ...[
                           Expanded(
                             child: _optionBtn(
-                              _p.options[i],
+                              _options[i],
                               colors[i % 3],
                               width,
                             ),
                           ),
-                          if (i < _p.options.length - 1)
+                          if (i < _options.length - 1)
                             SizedBox(width: width * 0.03),
                         ],
                       ],
@@ -1455,7 +1469,7 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
                       spacing: width * 0.03,
                       runSpacing: height * 0.014,
                       children: [
-                        for (var i = 0; i < _p.options.length; i++)
+                        for (var i = 0; i < _options.length; i++)
                           SizedBox(
                             width:
                                 i == _p.options.length - 1 &&
@@ -1463,9 +1477,8 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
                                 ? width * 0.9
                                 : width * 0.435,
                             child: _optionBtn(
-                              _p.options[i],
-                              i == _p.options.length - 1 &&
-                                      _p.options.length.isOdd
+                              _options[i],
+                              i == _options.length - 1 && _options.length.isOdd
                                   ? const Color(0xFF1E9EBC)
                                   : (i.isEven
                                         ? const Color(0xFF1E9E2A)
