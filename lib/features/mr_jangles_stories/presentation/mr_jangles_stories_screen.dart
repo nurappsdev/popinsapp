@@ -1222,345 +1222,376 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
             ),
           ),
           SafeArea(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      GestureDetector(
-                        onTap: () => Navigator.of(context).pop(),
-                        child: Container(
-                          width: 46,
-                          height: 46,
-                          decoration: const BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Colors.white,
-                          ),
-                          child: const Icon(Icons.arrow_back),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 8,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.9),
-                            borderRadius: BorderRadius.circular(30),
-                          ),
-                          child: Row(
-                            children: [
-                              const Text('😺', style: TextStyle(fontSize: 20)),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(10),
-                                  child: LinearProgressIndicator(
-                                    value:
-                                        (_index + (_correct ? 1 : 0)) /
-                                        widget.puzzles.length,
-                                    minHeight: 14,
-                                    backgroundColor: const Color(0xFFE0F2E0),
-                                    color: const Color(0xFF2EAB3B),
-                                  ),
+            child: LayoutBuilder(
+              builder: (context, constraints) => SingleChildScrollView(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+                    child: Column(
+                      children: [
+                        Row(
+                          children: [
+                            GestureDetector(
+                              onTap: () => Navigator.of(context).pop(),
+                              child: Container(
+                                width: 46,
+                                height: 46,
+                                decoration: const BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: Colors.white,
                                 ),
-                              ),
-                              const SizedBox(width: 8),
-                              const Text('⭐', style: TextStyle(fontSize: 16)),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 9,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.9),
-                          borderRadius: BorderRadius.circular(30),
-                        ),
-                        child: const Text(
-                          '💎 120',
-                          style: TextStyle(
-                            fontFamily: 'Fredoka',
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: height * 0.035),
-                  if (_p.asset != null || _p.emoji.isNotEmpty)
-                    Container(
-                      width: width * 0.58,
-                      height: width * 0.58,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(38),
-                        border: Border.all(
-                          color: const Color(0xFF7ED957),
-                          width: 3,
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.12),
-                            blurRadius: 16,
-                            offset: const Offset(0, 8),
-                          ),
-                        ],
-                      ),
-                      padding: EdgeInsets.all(width * 0.05),
-                      child: _p.asset != null
-                          ? Image.asset(_p.asset!, fit: BoxFit.contain)
-                          : Center(
-                              child: Text(
-                                _p.emoji,
-                                style: TextStyle(fontSize: width * 0.3),
+                                child: const Icon(Icons.arrow_back),
                               ),
                             ),
-                    ),
-                  if (_p.asset == null && _p.emoji.isEmpty)
-                    SizedBox(
-                      height:
-                          height *
-                          (_p.answers.length >= 4
-                              ? 0.005
-                              : _p.answers.length == 3
-                              ? 0.08
-                              : 0.16),
-                    ),
-                  SizedBox(height: height * 0.025),
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.92),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: const Text(
-                        '✏️ Find the right word!',
-                        style: TextStyle(
-                          fontFamily: 'Fredoka',
-                          fontSize: 13,
-                          color: Color(0xFFB26A00),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 8,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withValues(alpha: 0.9),
+                                  borderRadius: BorderRadius.circular(30),
+                                ),
+                                child: Row(
+                                  children: [
+                                    const Text(
+                                      '😺',
+                                      style: TextStyle(fontSize: 20),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: ClipRRect(
+                                        borderRadius: BorderRadius.circular(10),
+                                        child: LinearProgressIndicator(
+                                          value:
+                                              (_index + (_correct ? 1 : 0)) /
+                                              widget.puzzles.length,
+                                          minHeight: 14,
+                                          backgroundColor: const Color(
+                                            0xFFE0F2E0,
+                                          ),
+                                          color: const Color(0xFF2EAB3B),
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    const Text(
+                                      '⭐',
+                                      style: TextStyle(fontSize: 16),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 9,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withValues(alpha: 0.9),
+                                borderRadius: BorderRadius.circular(30),
+                              ),
+                              child: const Text(
+                                '💎 120',
+                                style: TextStyle(
+                                  fontFamily: 'Fredoka',
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.94),
-                      borderRadius: BorderRadius.circular(26),
-                    ),
-                    child: Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        Positioned(
-                          top: -32,
-                          left: 0,
+                        SizedBox(height: height * 0.035),
+                        if (_p.asset != null || _p.emoji.isNotEmpty)
+                          Container(
+                            width: width * 0.58,
+                            height: width * 0.58,
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(38),
+                              border: Border.all(
+                                color: const Color(0xFF7ED957),
+                                width: 3,
+                              ),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.12),
+                                  blurRadius: 16,
+                                  offset: const Offset(0, 8),
+                                ),
+                              ],
+                            ),
+                            padding: EdgeInsets.all(width * 0.05),
+                            child: _p.asset != null
+                                ? Image.asset(_p.asset!, fit: BoxFit.contain)
+                                : Center(
+                                    child: Text(
+                                      _p.emoji,
+                                      style: TextStyle(fontSize: width * 0.3),
+                                    ),
+                                  ),
+                          ),
+                        if (_p.asset == null && _p.emoji.isEmpty)
+                          SizedBox(
+                            height:
+                                height *
+                                (_p.answers.length >= 4
+                                    ? 0.005
+                                    : _p.answers.length == 3
+                                    ? 0.08
+                                    : 0.16),
+                          ),
+                        SizedBox(height: height * 0.025),
+                        Align(
+                          alignment: Alignment.centerRight,
                           child: Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 12,
-                              vertical: 5,
+                              vertical: 6,
                             ),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFFF8A2A),
-                              borderRadius: BorderRadius.circular(16),
+                              color: Colors.white.withValues(alpha: 0.92),
+                              borderRadius: BorderRadius.circular(20),
                             ),
                             child: const Text(
-                              '⭐ SENTENCE PUZZLE',
+                              '✏️ Find the right word!',
                               style: TextStyle(
                                 fontFamily: 'Fredoka',
-                                color: Colors.white,
-                                fontSize: 12,
+                                fontSize: 13,
+                                color: Color(0xFFB26A00),
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.94),
+                            borderRadius: BorderRadius.circular(26),
+                          ),
+                          child: Stack(
+                            clipBehavior: Clip.none,
+                            children: [
+                              Positioned(
+                                top: -32,
+                                left: 0,
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 5,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xFFFF8A2A),
+                                    borderRadius: BorderRadius.circular(16),
+                                  ),
+                                  child: const Text(
+                                    '⭐ SENTENCE PUZZLE',
+                                    style: TextStyle(
+                                      fontFamily: 'Fredoka',
+                                      color: Colors.white,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              Wrap(
+                                spacing: 8,
+                                runSpacing: 8,
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                children: [
+                                  for (final w in _p.before.split(' '))
+                                    _wordChip(w),
+                                  for (
+                                    var i = 0;
+                                    i < _p.answers.length;
+                                    i++
+                                  ) ...[
+                                    _dropChip(i),
+                                    if (i < _p.middles.length &&
+                                        _p.middles[i].isNotEmpty)
+                                      for (final w in _p.middles[i].split(' '))
+                                        _wordChip(w),
+                                  ],
+                                  if (_p.after.isNotEmpty)
+                                    for (final w in _p.after.split(' '))
+                                      _wordChip(w),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                        if (_wrong != null) ...[
+                          SizedBox(height: height * 0.012),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 8,
+                            ),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFFFE3E3),
+                              borderRadius: BorderRadius.circular(18),
+                              border: Border.all(
+                                color: const Color(0xFFE53935),
+                              ),
+                            ),
+                            child: Text(
+                              '❌ Oops! "$_wrong" is not right. Try again!',
+                              style: const TextStyle(
+                                fontFamily: 'Fredoka',
+                                color: Color(0xFFB71C1C),
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
                           ),
-                        ),
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          children: [
-                            for (final w in _p.before.split(' ')) _wordChip(w),
-                            for (var i = 0; i < _p.answers.length; i++) ...[
-                              _dropChip(i),
-                              if (i < _p.middles.length &&
-                                  _p.middles[i].isNotEmpty)
-                                for (final w in _p.middles[i].split(' '))
-                                  _wordChip(w),
-                            ],
-                            if (_p.after.isNotEmpty)
-                              for (final w in _p.after.split(' ')) _wordChip(w),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                  if (_wrong != null) ...[
-                    SizedBox(height: height * 0.012),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 8,
-                      ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFFFE3E3),
-                        borderRadius: BorderRadius.circular(18),
-                        border: Border.all(color: const Color(0xFFE53935)),
-                      ),
-                      child: Text(
-                        '❌ Oops! "$_wrong" is not right. Try again!',
-                        style: const TextStyle(
-                          fontFamily: 'Fredoka',
-                          color: Color(0xFFB71C1C),
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ],
-                  if (_correct) ...[
-                    SizedBox(height: height * 0.012),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 8,
-                      ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFDFF5DF),
-                        borderRadius: BorderRadius.circular(18),
-                        border: Border.all(color: const Color(0xFF2EAB3B)),
-                      ),
-                      child: const Text(
-                        '✅ Correct! Next step...',
-                        style: TextStyle(
-                          fontFamily: 'Fredoka',
-                          color: Color(0xFF0B7A24),
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ],
-                  const Spacer(),
-                  if (_options.length <= 3)
-                    Row(
-                      children: [
-                        for (var i = 0; i < _options.length; i++) ...[
-                          Expanded(
-                            child: _optionBtn(
-                              _options[i],
-                              colors[i % 3],
-                              width,
+                        ],
+                        if (_correct) ...[
+                          SizedBox(height: height * 0.012),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 8,
+                            ),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFDFF5DF),
+                              borderRadius: BorderRadius.circular(18),
+                              border: Border.all(
+                                color: const Color(0xFF2EAB3B),
+                              ),
+                            ),
+                            child: const Text(
+                              '✅ Correct! Next step...',
+                              style: TextStyle(
+                                fontFamily: 'Fredoka',
+                                color: Color(0xFF0B7A24),
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
-                          if (i < _options.length - 1)
-                            SizedBox(width: width * 0.03),
                         ],
-                      ],
-                    )
-                  else
-                    Wrap(
-                      spacing: width * 0.03,
-                      runSpacing: height * 0.014,
-                      children: [
-                        for (var i = 0; i < _options.length; i++)
-                          SizedBox(
-                            width:
-                                i == _p.options.length - 1 &&
-                                    _p.options.length.isOdd
-                                ? width * 0.9
-                                : width * 0.435,
-                            child: _optionBtn(
-                              _options[i],
-                              i == _options.length - 1 && _options.length.isOdd
-                                  ? const Color(0xFF1E9EBC)
-                                  : (i.isEven
-                                        ? const Color(0xFF1E9E2A)
-                                        : const Color(0xFFFF8A2A)),
-                              width,
-                            ),
-                          ),
-                      ],
-                    ),
-                  SizedBox(height: height * 0.018),
-                  GestureDetector(
-                    onTap: () => widget.ttsService.speak(_p.sentence),
-                    child: Container(
-                      width: double.infinity,
-                      padding: EdgeInsets.symmetric(vertical: height * 0.018),
-                      decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [Color(0xFF4CC94F), Color(0xFF1E9E2A)],
-                        ),
-                        borderRadius: BorderRadius.circular(24),
-                        boxShadow: [
-                          BoxShadow(
-                            color: const Color(
-                              0xFF1E9E2A,
-                            ).withValues(alpha: 0.45),
-                            blurRadius: 12,
-                            offset: const Offset(0, 5),
-                          ),
-                        ],
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Flexible(
-                            child: Column(
-                              children: [
-                                Text(
-                                  'Tap to hear the sentence!',
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontFamily: 'Fredoka',
-                                    color: Colors.white,
-                                    fontSize: (width * 0.05).clamp(17.0, 22.0),
-                                    fontWeight: FontWeight.w600,
+                        const Spacer(),
+                        if (_options.length <= 3)
+                          Row(
+                            children: [
+                              for (var i = 0; i < _options.length; i++) ...[
+                                Expanded(
+                                  child: _optionBtn(
+                                    _options[i],
+                                    colors[i % 3],
+                                    width,
                                   ),
                                 ),
-                                const Text(
-                                  'Read along with teacher Pip',
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    color: Colors.white70,
-                                    fontSize: 12,
+                                if (i < _options.length - 1)
+                                  SizedBox(width: width * 0.03),
+                              ],
+                            ],
+                          )
+                        else
+                          Wrap(
+                            spacing: width * 0.03,
+                            runSpacing: height * 0.014,
+                            children: [
+                              for (var i = 0; i < _options.length; i++)
+                                SizedBox(
+                                  width:
+                                      i == _p.options.length - 1 &&
+                                          _p.options.length.isOdd
+                                      ? width * 0.9
+                                      : width * 0.435,
+                                  child: _optionBtn(
+                                    _options[i],
+                                    i == _options.length - 1 &&
+                                            _options.length.isOdd
+                                        ? const Color(0xFF1E9EBC)
+                                        : (i.isEven
+                                              ? const Color(0xFF1E9E2A)
+                                              : const Color(0xFFFF8A2A)),
+                                    width,
+                                  ),
+                                ),
+                            ],
+                          ),
+                        SizedBox(height: height * 0.018),
+                        GestureDetector(
+                          onTap: () => widget.ttsService.speak(_p.sentence),
+                          child: Container(
+                            width: double.infinity,
+                            padding: EdgeInsets.symmetric(
+                              vertical: height * 0.018,
+                            ),
+                            decoration: BoxDecoration(
+                              gradient: const LinearGradient(
+                                colors: [Color(0xFF4CC94F), Color(0xFF1E9E2A)],
+                              ),
+                              borderRadius: BorderRadius.circular(24),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: const Color(
+                                    0xFF1E9E2A,
+                                  ).withValues(alpha: 0.45),
+                                  blurRadius: 12,
+                                  offset: const Offset(0, 5),
+                                ),
+                              ],
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Flexible(
+                                  child: Column(
+                                    children: [
+                                      Text(
+                                        'Tap to hear the sentence!',
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontFamily: 'Fredoka',
+                                          color: Colors.white,
+                                          fontSize: (width * 0.05).clamp(
+                                            17.0,
+                                            22.0,
+                                          ),
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                      const Text(
+                                        'Read along with teacher Pip',
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          color: Colors.white70,
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(width: 14),
+                                Container(
+                                  padding: const EdgeInsets.all(10),
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: Colors.white.withValues(alpha: 0.25),
+                                  ),
+                                  child: const Icon(
+                                    Icons.volume_up,
+                                    color: Colors.white,
                                   ),
                                 ),
                               ],
                             ),
                           ),
-                          const SizedBox(width: 14),
-                          Container(
-                            padding: const EdgeInsets.all(10),
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: Colors.white.withValues(alpha: 0.25),
-                            ),
-                            child: const Icon(
-                              Icons.volume_up,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ],
-                      ),
+                        ),
+                        SizedBox(height: height * 0.025),
+                      ],
                     ),
                   ),
-                  SizedBox(height: height * 0.025),
-                ],
+                ),
               ),
             ),
           ),
