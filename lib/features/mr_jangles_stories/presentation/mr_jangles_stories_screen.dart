@@ -1476,7 +1476,7 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
                             ),
                           ),
                         ],
-                        const Spacer(),
+                        SizedBox(height: height * 0.02),
                         if (_options.length <= 3)
                           Row(
                             children: [
