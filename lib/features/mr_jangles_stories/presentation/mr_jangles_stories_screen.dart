@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
 import '../../../core/services/tts_service.dart';
@@ -1119,11 +1117,14 @@ class _SentencePuzzleScreenState extends State<SentencePuzzleScreen> {
   /// Same shuffle for a puzzle every rebuild.
   List<String> get _options {
     if (_p.answers.length < 2) return _p.options;
-    final list = List<String>.of(_p.options);
-    final rnd = math.Random(_index * 31 + _p.options.length * 7 + 13);
-    do {
-      list.shuffle(rnd);
-    } while (list.take(_p.answers.length).join() == _p.answers.join());
+    final n = _p.options.length;
+    // Guaranteed age-pore order, different on every screen.
+    final shift = (_index % (n - 1)) + 1;
+    var list = [for (var i = 0; i < n; i++) _p.options[(i + shift) % n]];
+    if (_index.isEven) list = list.reversed.toList();
+    if (list.take(_p.answers.length).join() == _p.answers.join()) {
+      list = [...list.sublist(1), list.first];
+    }
     return list;
   }
 
