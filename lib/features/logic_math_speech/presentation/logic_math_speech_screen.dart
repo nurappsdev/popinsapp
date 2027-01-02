@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/services/tts_service.dart';
-import '../../find_the_friend/presentation/find_the_friend_screen.dart';
 import '../../mr_jangles_stories/presentation/mr_jangles_stories_screen.dart';
 import '../../repeat_after_me/presentation/repeat_after_me_screen.dart';
 import '../../tap_the_sound/presentation/tap_the_sound_screen.dart';
 import '../../word_bubble_pop/presentation/word_bubble_pop_screen.dart';
+import '../../zippy_math/presentation/zippy_math_screen.dart';
 import '../data/logic_games_data.dart';
 import '../domain/logic_game.dart';
 import 'widgets/logic_game_card.dart';
 
 /// Opens the game behind a Logic, Math & Speech card.
-/// YOYO -> Tap the Sound, ZIPPY -> Find the Friend,
+/// YOYO -> Tap the Sound, ZIPPY -> Zippy Math,
 /// The Popins -> Repeat After Me, the rest are not built yet.
 void openLogicGame(
   BuildContext context,
@@ -27,7 +27,7 @@ void openLogicGame(
   } else if (game.name == 'ZIPPY') {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => FindTheFriendScreen(ttsService: ttsService),
+        builder: (_) => ZippyMathScreen(ttsService: ttsService),
       ),
     );
   } else if (game.name == 'Mr. Jangles') {

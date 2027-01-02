@@ -19,7 +19,7 @@ void main() {
     expect(find.text('Books'), findsOneWidget);
   });
 
-  testWidgets('YOYO card opens Tap the Sound, ZIPPY opens Find the Friend', (
+  testWidgets('YOYO card opens Tap the Sound, ZIPPY opens Zippy Math', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(412, 915);
@@ -39,6 +39,6 @@ void main() {
 
     await tester.tap(find.text('ZIPPY'));
     await tester.pumpAndSettle();
-    expect(find.text('LISTEN & FIND •'), findsOneWidget);
+    expect(find.text('Zippy Math'), findsOneWidget);
   });
 }
